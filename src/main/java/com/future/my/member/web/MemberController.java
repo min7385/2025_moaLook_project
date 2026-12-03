@@ -39,7 +39,6 @@ public class MemberController {
 		String name = request.getParameter("memName");
 		
 		System.out.println("memId = " + id);
-		System.out.println("memPw = " + pw);
 		System.out.println("memName = " + name);
 		
 		MemberVO member = new MemberVO(id, pw, name);
@@ -58,7 +57,6 @@ public class MemberController {
 			throws Exception{
 		
 		System.out.println("id = " + member.getMemId());
-		System.out.println("pw = " + member.getMemPw());
 		
 		MemberVO login = memberService.loginMember(member);
 		

@@ -63,6 +63,13 @@
 	    WHERE a.mem_id = b.mem_id
 	        AND a.closet_no = #{closetNo}
 	</select>
+
+	<!-- 게시글 삭제 -->
+	<delete id="deleteCloset" parameterType="com.future.my.closet.vo.ClosetVO">
+		DELETE FROM closet
+		WHERE closet_no = #{closetNo}
+		  AND mem_id = #{memId}
+	</delete>
 	
 	<!-- 페이징 처리를 위한 전체 카운트 조회 -->
 	<select id="getTotalRowCount" parameterType="com.future.my.closet.vo.ClosetSearchVO" resultType="int">

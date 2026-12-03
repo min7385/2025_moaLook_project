@@ -20,5 +20,7 @@ public interface IClosetDAO {
 	public ClosetVO getCloset(int closetNo);
 	// 게시글 조회수
 	public int increaseHit(int closetNo);
+	// 게시글 삭제
+	public int deleteCloset(ClosetVO closet);
 	
 }

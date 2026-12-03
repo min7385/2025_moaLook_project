@@ -40,6 +40,13 @@ public class ClosetService {
 		}
 		return result;
 	}
+	// 게시글 삭제
+	public void deleteCloset(ClosetVO closet) throws Exception {
+		int result = dao.deleteCloset(closet);
+		if (result == 0) {
+			throw new Exception();
+		}
+	}
 	// 게시글 조회수
 	public void increaseHit(int closetNo) throws Exception{
 		int result = dao.increaseHit(closetNo);

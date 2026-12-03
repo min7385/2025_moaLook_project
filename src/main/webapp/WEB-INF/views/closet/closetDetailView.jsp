@@ -87,6 +87,12 @@
                         </div>
 
                         <a class="btn btn-outline-dark" href="<c:url value="/closetView"/>">목록으로</a>
+                        <c:if test="${sessionScope.login.memId eq closet.memId}">
+                        <form action="<c:url value='/closetDeleteDo'/>" method="post" class="d-inline">
+                            <input type="hidden" name="closetNo" value="${closet.closetNo}">
+                            <button type="submit" class="btn btn-outline-danger ms-2">삭제</button>
+                        </form>
+                    </c:if>
                     </div>
                 </div>
             </div>

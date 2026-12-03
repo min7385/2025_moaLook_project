@@ -125,11 +125,30 @@ public class ClosetController {
 	}
 	
 	@RequestMapping("/closetDetailView")
-	public String closetDetailView(int closetNo, Model model) throws Exception{
-		
+	public String closetDetailView(int closetNo, HttpSession session, Model model) throws Exception{
+		MemberVO login = (MemberVO) session.getAttribute("login");
+		if (login == null || login.getMemId() == null){
+			return "redirect:/registView";
+		}
+
 		ClosetVO closet = closetService.getCloset(closetNo);
 		model.addAttribute("closet", closet);
 		
 		return "closet/closetDetailView";
+	}
+
+	@RequestMapping("/closetDeleteDo")
+	public String closetDeleteDo(int closetNo, HttpSession session) throws Exception {
+		MemberVO login = (MemberVO) session.getAttribute("login");
+		if (login == null || login.getMemId() == null){
+			return "redirect:/registView";
+		}
+
+		ClosetVO closet = new ClosetVO();
+		closet.setClosetNo(closetNo);
+		closet.setMemId(login.getMemId());
+		closetService.deleteCloset(closet);
+		System.out.println("옷장(게시물)이 삭제되었습니다.");
+		return "redirect:/closetView";
 	}
 }
