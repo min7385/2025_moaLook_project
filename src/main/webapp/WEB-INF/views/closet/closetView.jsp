@@ -1,7 +1,7 @@
 <%--
 /**
  * <pre>
- * 1. 프로젝트명 : moa Look
+ * 1. 프로젝트명 : moaLook
  * 2. 작성일 : 2025. 4. 15. 오후 5:33:09
  * 3. 작성자 : kmh
  * 4. 화면ID : 화면정의서 화면ID
@@ -44,18 +44,18 @@
         <section class="py-5">
             <div class="container px-4 px-lg-5 mt-5">
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
-                    <!-- boardList의 데이터 수만큼 갤러리 카드를 반복하여 생성 -->
-                    <c:forEach items="${boardList}" var="board">
+                    <!-- closetList의 데이터 수만큼 갤러리 카드를 반복하여 생성 -->
+                    <c:forEach items="${closetList}" var="closet">
 	                    <div class="col mb-5">
 	                        <div class="card h-100">
 	                            <!-- Product image-->
-								<c:if test="${not empty board.boardImgPath}">
-					                <img src="${pageContext.request.contextPath}/uploaded_images/${board.boardImgPath}"
+								<c:if test="${not empty closet.closetImgPath}">
+					                <img src="${pageContext.request.contextPath}/uploaded_images/${closet.closetImgPath}"
 					                     class="card-img-top" alt="게시글 이미지"
 					                     style="width: 100%; height: 350px; object-fit: contain;">
 					            </c:if>
-					            <c:if test="${empty board.boardImgPath}">
-					                <img src="${pageContext.request.contextPath}/resources/img/default_board_img.png"
+					            <c:if test="${empty closet.closetImgPath}">
+					                <img src="${pageContext.request.contextPath}/resources/img/default_closet_img.png"
 					                     class="card-img-top" alt="기본 이미지"
 					                     style="width: 100%; height: 200px; object-fit: cover;">
 					            </c:if>	                            
@@ -63,21 +63,21 @@
 	                            <div class="card-body p-3">
 	                                <div class="text-center">
                                 		<!-- Look image -->	
-	                                    <h5 class="fw-bolder board-title-ellipsis" title="${board.boardTitle}">${board.boardTitle}</h5>
-	                                    <h6>${board.styleTypeName}</h6>
-	                                    <h6>${board.createDate}</h6>                              	
+	                                    <h5 class="fw-bolder closet-title-ellipsis" title="${closet.closetTitle}">${closet.closetTitle}</h5>
+	                                    <h6>${closet.styleTypeName}</h6>
+	                                    <h6>${closet.createDate}</h6>                              	
 	                                </div>
 	                            </div>
 	                            <!-- Product actions-->
 	                            <div class="card-footer p-3 border-top-0 bg-transparent">
-	                                <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="<c:url value="/boardDetailView?boardNo=${board.boardNo}"/>">상세보기</a></div>
+	                                <div class="text-center"><a class="btn btn-outline-dark mt-auto" href="<c:url value="/closetDetailView?closetNo=${closet.closetNo}"/>">상세보기</a></div>
 	                            </div>
 	                        </div>
 	                    </div>
                     </c:forEach>
                 </div>
                 <div class="col-12 text-end mt-4">
-                	<button class="btn btn-primary btn-xl" type="button" onclick="location.href='${pageContext.request.contextPath}/boardWriteView'">글작성</button>
+                	<button class="btn btn-primary btn-xl" type="button" onclick="location.href='${pageContext.request.contextPath}/closetWriteView'">글작성</button>
                 </div>
             </div>
 			<!-- 페이지네이션 UI 시작 -->
@@ -87,7 +87,7 @@
 	                    <!-- 이전 페이지 그룹 (예: << 버튼) -->
 	                    <c:if test="${searchVO.firstPage > 1}">
 	                        <li class="page-item">
-	                            <a class="page-link" href="<c:url value="/boardView">
+	                            <a class="page-link" href="<c:url value="/closetView">
 	                                <c:param name="curPage" value="${searchVO.firstPage - 1}"/>
 	                                <c:param name="rowSizePerPage" value="${searchVO.rowSizePerPage}"/>
 	                                <c:param name="searchType" value="${searchVO.searchType}"/>
@@ -102,7 +102,7 @@
 	                    <!-- 페이지 번호들 (1, 2, 3, ...) -->
 	                    <c:forEach begin="${searchVO.firstPage}" end="${searchVO.lastPage}" var="i">
 	                        <li class="page-item <c:if test="${i eq searchVO.curPage}">active</c:if>">
-	                            <a class="page-link" href="<c:url value="/boardView">
+	                            <a class="page-link" href="<c:url value="/closetView">
 	                                <c:param name="curPage" value="${i}"/>
 	                                <c:param name="rowSizePerPage" value="${searchVO.rowSizePerPage}"/>
 	                                <c:param name="searchType" value="${searchVO.searchType}"/>
@@ -115,7 +115,7 @@
 	                    <!-- 다음 페이지 그룹 (예: >> 버튼) -->
 	                    <c:if test="${searchVO.lastPage < searchVO.totalPageCount}">
 	                        <li class="page-item">
-	                            <a class="page-link" href="<c:url value="/boardView">
+	                            <a class="page-link" href="<c:url value="/closetView">
 	                                <c:param name="curPage" value="${searchVO.lastPage + 1}"/>
 	                                <c:param name="rowSizePerPage" value="${searchVO.rowSizePerPage}"/>
 	                                <c:param name="searchType" value="${searchVO.searchType}"/>
@@ -141,7 +141,7 @@
     </body>
     <style>
 	/* 제목(title)을 한 줄로 제한하고 넘칠 경우 ...으로 표시 */
-	.board-title-ellipsis {
+	.closet-title-ellipsis {
 	    white-space: nowrap;
 	    overflow: hidden;
 	    text-overflow: ellipsis;

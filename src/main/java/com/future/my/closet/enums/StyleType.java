@@ -1,4 +1,4 @@
-package com.future.my.board.enums;
+package com.future.my.closet.enums;
 
 public enum StyleType {
     // Enum 상수 정의: (코드값, 설명)

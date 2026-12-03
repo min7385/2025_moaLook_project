@@ -1,42 +1,42 @@
-package com.future.my.board.vo;
+package com.future.my.closet.vo;
 
-import com.future.my.board.enums.StyleType;
+import com.future.my.closet.enums.StyleType;
 
-public class BoardVO {
+public class ClosetVO {
 	
-	private Integer boardNo;
-	private String boardTitle;
-	private String boardContent;
+	private Integer closetNo;
+	private String closetTitle;
+	private String closetContent;
 	private String memId;
 	private String memName;
 	private String createDate;
 	private String updateDate;
 	private Integer styleType;
-	private String boardImgPath;
+	private String closetImgPath;
 	
-	public String getBoardImgPath() {
-		return boardImgPath;
+	public String getClosetImgPath() {
+		return closetImgPath;
 	}
-	public void setBoardImgPath(String boardImgPath) {
-		this.boardImgPath = boardImgPath;
+	public void setClosetImgPath(String closetImgPath) {
+		this.closetImgPath = closetImgPath;
 	}
-	public Integer getBoardNo() {
-		return boardNo;
+	public Integer getClosetNo() {
+		return closetNo;
 	}
-	public void setBoardNo(Integer boardNo) {
-		this.boardNo = boardNo;
+	public void setClosetNo(Integer closetNo) {
+		this.closetNo = closetNo;
 	}
-	public String getBoardTitle() {
-		return boardTitle;
+	public String getClosetTitle() {
+		return closetTitle;
 	}
-	public void setBoardTitle(String boardTitle) {
-		this.boardTitle = boardTitle;
+	public void setClosetTitle(String closetTitle) {
+		this.closetTitle = closetTitle;
 	}
-	public String getBoardContent() {
-		return boardContent;
+	public String getClosetContent() {
+		return closetContent;
 	}
-	public void setBoardContent(String boardContent) {
-		this.boardContent = boardContent;
+	public void setClosetContent(String closetContent) {
+		this.closetContent = closetContent;
 	}
 	public String getMemId() {
 		return memId;
@@ -79,9 +79,9 @@ public class BoardVO {
     
 	@Override
 	public String toString() {
-		return "BoardVO [boardNo=" + boardNo + ", boardTitle=" + boardTitle + ", boardContent=" + boardContent
+		return "ClosetVO [closetNo=" + closetNo + ", closetTitle=" + closetTitle + ", closetContent=" + closetContent
 				+ ", memId=" + memId + ", memName=" + memName + ", createDate=" + createDate + ", updateDate="
-				+ updateDate + ", styleType=" + styleType + ", boardImgPath=" + boardImgPath + "]";
+				+ updateDate + ", styleType=" + styleType + ", closetImgPath=" + closetImgPath + "]";
 	}
 
 }

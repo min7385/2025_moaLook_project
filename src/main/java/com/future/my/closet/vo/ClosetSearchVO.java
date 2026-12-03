@@ -1,6 +1,6 @@
-package com.future.my.board.vo;
+package com.future.my.closet.vo;
 
-public class BoardSearchVO extends PagingVO {
+public class ClosetSearchVO extends PagingVO {
 	
 	private String searchWord;
 	private String searchType;
@@ -27,7 +27,7 @@ public class BoardSearchVO extends PagingVO {
 	
 	@Override
 	public String toString() {
-		return "BoardSearchVO [" + "super=" + super.toString() + ","
+		return "ClosetSearchVO [" + "super=" + super.toString() + ","
 				+ " + searchWord=" + searchWord + ", searchType=" + searchType
 				+ ", searchCategory=" + searchCategory + "]";
 	}

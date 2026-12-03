@@ -20,7 +20,7 @@
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0 ms-lg-4">
                         <li class="nav-item"><a class="nav-link active" aria-current="page" href="#!">공지사항</a></li>
-                        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath }/boardView">내 옷장</a></li>
+                        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath }/closetView">내 옷장</a></li>
                         <li class="nav-item"><a class="nav-link" href="#!">둘러보기</a></li>
                         <li class="nav-item"><a class="nav-link" href="#!">찜목록</a></li>
                         <!-- <li class="nav-item dropdown">

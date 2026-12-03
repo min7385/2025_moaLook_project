@@ -9,7 +9,7 @@
 	</settings>
 	<typeAliases>
 		<package name="com.future.my.member.vo"/>
-		<package name="com.future.my.board.vo"/>
+		<package name="com.future.my.closet.vo"/>
 	</typeAliases>
 
 </configuration>

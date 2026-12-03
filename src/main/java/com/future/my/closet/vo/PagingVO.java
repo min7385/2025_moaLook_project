@@ -1,4 +1,4 @@
-package com.future.my.board.vo;
+package com.future.my.closet.vo;
 
 public class PagingVO {
 	

@@ -1,7 +1,7 @@
 <%--
 /**
  * <pre>
- * 1. 프로젝트명 : 에코알라 프로젝트
+ * 1. 프로젝트명 : moaLook
  * 2. 작성일 : 2025. 4. 16. 오후 3:44:03
  * 3. 작성자 : kmh
  * 4. 화면ID : (화면정의서에 따라)
@@ -76,18 +76,18 @@
                 </div>
                 <div class="row justify-content-center">
                     <div class="col-lg-8 col-xl-7">
-                        <form action="<c:url value='/boardWriteDo' />" method="post" enctype="multipart/form-data">
+                        <form action="<c:url value='/closetWriteDo' />" method="post" enctype="multipart/form-data">
                             <div class="mb-3">
-                                <label for="boardTitle" class="form-label">제목</label>
-                                <input class="form-control" id="boardTitle" name="boardTitle" type="text" required />
+                                <label for="closetTitle" class="form-label">제목</label>
+                                <input class="form-control" id="closetTitle" name="closetTitle" type="text" required />
                             </div>
 <!-- 필요없어보여서 일단 주석처리                            <div class="mb-3">
-                                <label for="boardContent" class="form-label">내용</label>
-                                <textarea class="form-control" id="boardContent" name="boardContent" rows="5" required style="height: 20rem"></textarea>
+                                <label for="closetContent" class="form-label">내용</label>
+                                <textarea class="form-control" id="closetContent" name="closetContent" rows="5" required style="height: 20rem"></textarea>
                             </div> -->
                             
                             <div class="mb-3 image-upload-section"> <%-- <-- 이 div에 image-upload-section 클래스가 올바르게 적용되었습니다. --%>
-                                <input class="form-control" type="file" id="boardImg" name="boardImg" accept="image/*">
+                                <input class="form-control" type="file" id="closetImg" name="closetImg" accept="image/*">
                                 <div id="imagePreviewContainer" class="mt-2">
                                     </div>
                             </div>
@@ -119,7 +119,7 @@
                             </div>
                             <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
                                 <button class="btn btn-primary btn-xl" type="submit">등록</button>
-                                <button class="btn btn-outline-secondary btn-xl" type="button" onclick="location.href='${pageContext.request.contextPath}/boardView'">취소</button>
+                                <button class="btn btn-outline-secondary btn-xl" type="button" onclick="location.href='${pageContext.request.contextPath}/closetView'">취소</button>
                             </div>
                         </form>
                     </div>
@@ -134,7 +134,7 @@
         <script src="js/scripts.js"></script>
         
         <script>
-            document.getElementById('boardImg').addEventListener('change', function(event) {
+            document.getElementById('closetImg').addEventListener('change', function(event) {
                 const file = event.target.files[0]; // 선택된 파일 가져오기
                 const previewContainer = document.getElementById('imagePreviewContainer');
                 previewContainer.innerHTML = ''; // 이전 미리보기 삭제
