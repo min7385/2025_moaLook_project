@@ -27,7 +27,7 @@
         <!-- Core theme CSS (includes Bootstrap)-->
         <link href="${pageContext.request.contextPath}/css/styles.css" rel="stylesheet" />
     </head>
-    <body>
+    <body class="d-flex flex-column min-vh-100">
     	
     	<jsp:include page="/WEB-INF/inc/top.jsp"></jsp:include>
     	
@@ -41,7 +41,7 @@
             </div>
         </header>
         <!-- Section-->
-        <section class="py-5">
+        <section class="py-5 flex-grow-1">
             <div class="container px-4 px-lg-5 mt-5">
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     <!-- closetList의 데이터 수만큼 갤러리 카드를 반복하여 생성 -->

@@ -34,13 +34,13 @@ public class MemberController {
 			e1.printStackTrace();
 		}
 		
-		String id = request.getParameter("id");
-		String pw = request.getParameter("pw");
-		String name = request.getParameter("name");
+		String id = request.getParameter("memId");
+		String pw = request.getParameter("memPw");
+		String name = request.getParameter("memName");
 		
-		System.out.println("id = " + id);
-		System.out.println("pw = " + pw);
-		System.out.println("name = " + name);
+		System.out.println("memId = " + id);
+		System.out.println("memPw = " + pw);
+		System.out.println("memName = " + name);
 		
 		MemberVO member = new MemberVO(id, pw, name);
 		try {

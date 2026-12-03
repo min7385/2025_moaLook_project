@@ -17,7 +17,7 @@ services:
     volumes:
       - ./upload:/data/upload
     environment:
-      DB_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      DB_URL: jdbc:oracle:thin:@//oracle:1521/XEPDB1
       DB_USERNAME: moalook
       DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
