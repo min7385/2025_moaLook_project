@@ -1,7 +1,24 @@
 services:
+  oracle:
+    image: gvenzl/oracle-xe:21-slim
+    environment:
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      APP_USER: moalook
+      APP_USER_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "1521:1521"
+    volumes:
+      - ./schema.sql:/container-entrypoint-initdb.d/schema.sql
+
   app:
     build: .
     ports:
       - "8080:8080"
     volumes:
       - ./upload:/data/upload
+    environment:
+      DB_URL: jdbc:oracle:thin:@oracle:1521/XEPDB1
+      DB_USERNAME: moalook
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      - oracle

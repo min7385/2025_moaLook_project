@@ -1,17 +1,20 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <beans xmlns="http://www.springframework.org/schema/beans"
 	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xmlns:context="http://www.springframework.org/schema/context"
 	xmlns:mybatis-spring="http://mybatis.org/schema/mybatis-spring"
 	xsi:schemaLocation="http://mybatis.org/schema/mybatis-spring http://mybatis.org/schema/mybatis-spring-1.2.xsd
+		http://www.springframework.org/schema/context https://www.springframework.org/schema/context/spring-context.xsd
 		http://www.springframework.org/schema/beans https://www.springframework.org/schema/beans/spring-beans.xsd">
 	
-	
+	<context:property-placeholder />
+
 	<!-- Oracle DB에 접속할 수 있는 URL과 계정 정보들을 알려준다. -->
 	<bean id="dataSource" class="org.springframework.jdbc.datasource.DriverManagerDataSource">
 	  <property name="driverClassName" value="oracle.jdbc.driver.OracleDriver"></property>
-	  <property name="url" value="jdbc:oracle:thin:@125.138.151.172:1521:xe"></property>
-	  <property name="username" value="system"></property>
-	  <property name="password" value="system"></property>
+	  <property name="url" value="${DB_URL}"></property>
+	  <property name="username" value="${DB_USERNAME}"></property>
+	  <property name="password" value="${DB_PASSWORD}"></property>
 	</bean>
 	
 	<!-- Mybatis 관련 설정파일 및 Dao 객체와 매핑되는 쿼리문(.xml)들의 경로를 알려준다. -->

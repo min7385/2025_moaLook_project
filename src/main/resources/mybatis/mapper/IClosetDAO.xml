@@ -16,29 +16,29 @@
 	<select id="getClosetList" resultType="com.future.my.closet.vo.ClosetVO" parameterType="com.future.my.closet.vo.ClosetSearchVO">
 		<include refid="prePage"></include>
 		SELECT 
-		      a.board_no AS closet_no
-		    , a.board_title AS closet_title
+		      a.closet_no
+		    , a.closet_title
 		    , a.mem_id
 		    , b.mem_name
 		    , TO_CHAR(a.create_date, 'yyyy-MM-dd') AS create_date
 		    , a.style_type
-		    , a.board_img_path AS closet_img_path
+		    , a.closet_img_path
 		FROM 
-		    boards a, members b
+		    closet a, members b
 		WHERE a.mem_id = b.mem_id
-		ORDER BY board_no DESC
+		ORDER BY closet_no DESC
 		<include refid="postPage"></include>
 	</select>
 	
 	<!-- 게시글 작성 -->	
 	<insert id="writeCloset" parameterType="com.future.my.closet.vo.ClosetVO">
-	    INSERT INTO boards (
-			  board_title
+	    INSERT INTO closet (
+			  closet_title
 	        , mem_id
 	        , create_date
 	        , use_yn
 	        , style_type
-	        , board_img_path
+	        , closet_img_path
 	    ) VALUES (
 	          #{closetTitle}
 	        , #{memId}
@@ -52,22 +52,22 @@
 	<!-- 게시글 상세보기 -->
 	<select id="getCloset" resultType="com.future.my.closet.vo.ClosetVO" parameterType="int">
 		SELECT
-		      a.board_no AS closet_no
-		    , a.board_title AS closet_title
+		      a.closet_no
+		    , a.closet_title
 		    , a.mem_id
 		    , b.mem_name
 		    , TO_CHAR(a.create_date, 'yyyy-MM-dd') AS create_date
 		    , a.style_type
-		    , a.board_img_path AS closet_img_path
-	    FROM boards a, members b
+		    , a.closet_img_path
+	    FROM closet a, members b
 	    WHERE a.mem_id = b.mem_id
-	        AND a.board_no = #{closetNo}
+	        AND a.closet_no = #{closetNo}
 	</select>
 	
 	<!-- 페이징 처리를 위한 전체 카운트 조회 -->
 	<select id="getTotalRowCount" parameterType="com.future.my.closet.vo.ClosetSearchVO" resultType="int">
 		SELECT count(*)
-		FROM boards
+		FROM closet
 		WHERE 1=1
 		<include refid="closetSearch"></include>
 	</select>
