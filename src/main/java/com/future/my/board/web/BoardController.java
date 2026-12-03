@@ -77,7 +77,7 @@ public class BoardController {
 			// 1. 파일이 저장될 서버의 물리적 경로 설정
 			// 실제 운영 환경에서는 이 경로를 외부 설정 파일(properties)에서 읽어오기를 권장.
 			// 웹 서버(톰캣)가 접근 가능한 경로로 설정
-			String uploadPath = "C:/dev/proj/moaLook_upload/";
+			String uploadPath = "/data/upload/";
 			// 2. 업로드 디렉토리가 없으면 생성(필수)
 			File uploadDir = new File(uploadPath);
 			if(!uploadDir.exists()) {
