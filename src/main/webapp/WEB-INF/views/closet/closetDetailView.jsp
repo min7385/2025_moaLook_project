@@ -53,31 +53,79 @@
                         </c:if>
                     </div>
                     <div class="col-lg-7">
-                        <h2 class="fw-bolder mb-3">${closet.closetTitle}</h2>
-                        <p class="mb-3">
-                            <span class="badge bg-secondary">${closet.styleTypeName}</span>
-                        </p>
-
-                        <%-- 계절 컬럼 연결 전 초안. 여러 개 선택이라 checkbox --%>
-                        <div class="mb-3">
-                            <div class="form-label d-block text-muted">계절</div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" name="season" id="seasonSpring" value="봄">
-                                <label class="form-check-label" for="seasonSpring">봄</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" name="season" id="seasonSummer" value="여름">
-                                <label class="form-check-label" for="seasonSummer">여름</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" name="season" id="seasonFall" value="가을">
-                                <label class="form-check-label" for="seasonFall">가을</label>
-                            </div>
-                            <div class="form-check form-check-inline">
-                                <input class="form-check-input" type="checkbox" name="season" id="seasonWinter" value="겨울">
-                                <label class="form-check-label" for="seasonWinter">겨울</label>
-                            </div>
-                        </div>
+                        <c:choose>
+                            <c:when test="${sessionScope.login.memId eq closet.memId}">
+                                <form action="<c:url value='/closetUpdateDo'/>" method="post" enctype="multipart/form-data">
+                                    <input type="hidden" name="closetNo" value="${closet.closetNo}">
+                                    <div class="mb-3">
+                                        <label for="detailTitle" class="form-label">제목</label>
+                                        <input class="form-control" id="detailTitle" name="closetTitle" type="text" required value="${closet.closetTitle}">
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">계절</label>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" name="seasons" id="detailSeasonSpring" value="봄" <c:if test="${closet.seasonList.contains('봄')}">checked</c:if>>
+                                            <label class="form-check-label" for="detailSeasonSpring">봄</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" name="seasons" id="detailSeasonSummer" value="여름" <c:if test="${closet.seasonList.contains('여름')}">checked</c:if>>
+                                            <label class="form-check-label" for="detailSeasonSummer">여름</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" name="seasons" id="detailSeasonFall" value="가을" <c:if test="${closet.seasonList.contains('가을')}">checked</c:if>>
+                                            <label class="form-check-label" for="detailSeasonFall">가을</label>
+                                        </div>
+                                        <div class="form-check form-check-inline">
+                                            <input class="form-check-input" type="checkbox" name="seasons" id="detailSeasonWinter" value="겨울" <c:if test="${closet.seasonList.contains('겨울')}">checked</c:if>>
+                                            <label class="form-check-label" for="detailSeasonWinter">겨울</label>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">스타일</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="styleType" id="detailStyle1" value="1" <c:if test="${closet.styleType == 1}">checked</c:if>>
+                                            <label class="form-check-label" for="detailStyle1">캐주얼/비즈니스 캐주얼</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="styleType" id="detailStyle2" value="2" <c:if test="${closet.styleType == 2}">checked</c:if>>
+                                            <label class="form-check-label" for="detailStyle2">댄디/미니멀</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="styleType" id="detailStyle3" value="3" <c:if test="${closet.styleType == 3}">checked</c:if>>
+                                            <label class="form-check-label" for="detailStyle3">클래식</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="styleType" id="detailStyle4" value="4" <c:if test="${closet.styleType == 4}">checked</c:if>>
+                                            <label class="form-check-label" for="detailStyle4">스트릿/빈티지</label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="styleType" id="detailStyle5" value="5" <c:if test="${closet.styleType == 5}">checked</c:if>>
+                                            <label class="form-check-label" for="detailStyle5">스포티</label>
+                                        </div>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="detailContent" class="form-label">내용</label>
+                                        <textarea class="form-control" id="detailContent" name="closetContent" rows="5">${closet.closetContent}</textarea>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="detailImg" class="form-label">이미지</label>
+                                        <input class="form-control" type="file" id="detailImg" name="closetImg" accept="image/*">
+                                    </div>
+                                    <button type="submit" class="btn btn-outline-dark">저장</button>
+                                </form>
+                            </c:when>
+                            <c:otherwise>
+                                <h2 class="fw-bolder mb-3">${closet.closetTitle}</h2>
+                                <p class="mb-3"><span class="badge bg-secondary">${closet.styleTypeName}</span></p>
+                                <p class="mb-3">
+                                    <c:forEach var="s" items="${closet.seasonList}" varStatus="st">${s}<c:if test="${!st.last}">, </c:if></c:forEach>
+                                </p>
+                                <div class="mb-4">
+                                    <div class="form-label d-block text-muted">내용</div>
+                                    <p class="mb-0" style="white-space: pre-wrap;">${closet.closetContent}</p>
+                                </div>
+                            </c:otherwise>
+                        </c:choose>
 
                         <p class="text-muted mb-4">${closet.memName} · ${closet.createDate}</p>
 

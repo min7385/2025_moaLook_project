@@ -18,6 +18,7 @@
 		SELECT 
 		      a.closet_no
 		    , a.closet_title
+			, a.closet_content
 		    , a.mem_id
 		    , b.mem_name
 		    , TO_CHAR(a.create_date, 'yyyy-MM-dd') AS create_date
@@ -32,8 +33,12 @@
 	
 	<!-- 게시글 작성 -->	
 	<insert id="writeCloset" parameterType="com.future.my.closet.vo.ClosetVO">
+		<selectKey keyProperty="closetNo" resultType="int" order="AFTER">
+			SELECT MAX(closet_no) FROM closet WHERE mem_id = #{memId}
+		</selectKey>
 	    INSERT INTO closet (
 			  closet_title
+			, closet_content
 	        , mem_id
 	        , create_date
 	        , use_yn
@@ -41,6 +46,7 @@
 	        , closet_img_path
 	    ) VALUES (
 	          #{closetTitle}
+			, #{closetContent}
 	        , #{memId}
 	        , SYSDATE
 	        , 'N'
@@ -54,6 +60,7 @@
 		SELECT
 		      a.closet_no
 		    , a.closet_title
+			, a.closet_content
 		    , a.mem_id
 		    , b.mem_name
 		    , TO_CHAR(a.create_date, 'yyyy-MM-dd') AS create_date
@@ -63,6 +70,19 @@
 	    WHERE a.mem_id = b.mem_id
 	        AND a.closet_no = #{closetNo}
 	</select>
+
+	<!-- 게시글 수정 -->
+	<update id="updateCloset" parameterType="com.future.my.closet.vo.ClosetVO">
+		UPDATE closet
+		SET closet_title = #{closetTitle}
+		, closet_content = #{closetContent}
+		, style_type = #{styleType}
+		<if test="closetImgPath != null and closetImgPath != ''">
+		, closet_img_path = #{closetImgPath}
+		</if>
+		WHERE closet_no = #{closetNo}
+		AND mem_id = #{memId}
+	</update>
 
 	<!-- 게시글 삭제 -->
 	<delete id="deleteCloset" parameterType="com.future.my.closet.vo.ClosetVO">
@@ -96,4 +116,21 @@
 			AND bo_category = # {searchCategory}
 		</if>
 	</sql>
+
+	<!-- 계절 목록 CURD -->
+	<insert id="insertClosetSeason">
+		INSERT INTO closet_season (closet_no, season)
+		VALUES (#{closetNo}, #{season})
+	</insert>
+
+	<delete id="deleteClosetSeason" parameterType="int">
+		DELETE FROM closet_season
+		WHERE closet_no = #{closetNo}
+	</delete>
+
+	<select id="selectClosetSeason" parameterType="int" resultType="string">
+		SELECT season
+		FROM closet_season
+		WHERE closet_no = #{closetNo}
+	</select>
 </mapper>

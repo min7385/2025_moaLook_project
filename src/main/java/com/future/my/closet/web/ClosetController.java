@@ -3,6 +3,7 @@ package com.future.my.closet.web;
 import java.io.File;
 import java.util.List;
 import java.util.UUID;
+import java.util.ArrayList;
 
 import javax.servlet.http.HttpSession;
 
@@ -62,7 +63,9 @@ public class ClosetController {
 	}
 	
 	@RequestMapping("/closetWriteDo")
-	public String closetWriteDo(ClosetVO closet, HttpSession session, @RequestParam(value = "closetImg", required = false) MultipartFile closetImg) throws Exception {
+	public String closetWriteDo(ClosetVO closet, HttpSession session
+							, @RequestParam(value = "closetImg", required = false) MultipartFile closetImg
+							, @RequestParam(value = "season", required = false) String[] seasons) throws Exception {
 		MemberVO login = (MemberVO) session.getAttribute("login");
 		if(login == null) {
 			return "redirect:/loginView";
@@ -119,6 +122,7 @@ public class ClosetController {
 		}
 		// 파일 업로드 처리 로직 종료
 		
+		closet.setSeasonList(toSeasonList(seasons));
 		closetService.writeCloset(closet);
 		
 		return "redirect:/closetView";
@@ -137,6 +141,41 @@ public class ClosetController {
 		return "closet/closetDetailView";
 	}
 
+	@RequestMapping("/closetUpdateDo")
+	public String closetUpdateDo(ClosetVO closet, HttpSession session,
+			@RequestParam(value = "closetImg", required = false) MultipartFile closetImg,
+			@RequestParam(value = "seasons", required = false) String[] seasons) throws Exception {
+		MemberVO login = (MemberVO) session.getAttribute("login");
+		if (login == null || login.getMemId() == null) {
+			return "redirect:/registView";
+		}
+		closet.setMemId(login.getMemId());
+		closet.setSeasonList(toSeasonList(seasons));
+		if (closetImg != null && !closetImg.isEmpty()) {
+			String uploadPath = "/data/upload/";
+			File uploadDir = new File(uploadPath);
+			if (!uploadDir.exists()) {
+				uploadDir.mkdirs();
+			}
+			String originalFileName = closetImg.getOriginalFilename();
+			String fileExtension = "";
+			int dotIndex = originalFileName.lastIndexOf(".");
+			if (dotIndex > 0 && dotIndex < originalFileName.length() - 1) {
+				fileExtension = originalFileName.substring(dotIndex);
+			}
+			String storedFileName = System.currentTimeMillis() + "_" + UUID.randomUUID().toString() + fileExtension;
+			File destFile = new File(uploadPath + storedFileName);
+			try {
+				closetImg.transferTo(destFile);
+				closet.setClosetImgPath(storedFileName);
+			} catch (Exception e) {
+				e.printStackTrace();
+			}
+		}
+		closetService.updateCloset(closet);
+		return "redirect:/closetDetailView?closetNo=" + closet.getClosetNo();
+	}
+
 	@RequestMapping("/closetDeleteDo")
 	public String closetDeleteDo(int closetNo, HttpSession session) throws Exception {
 		MemberVO login = (MemberVO) session.getAttribute("login");
@@ -150,5 +189,17 @@ public class ClosetController {
 		closetService.deleteCloset(closet);
 		System.out.println("옷장(게시물)이 삭제되었습니다.");
 		return "redirect:/closetView";
+	}
+
+	// 기존 계절을 지우고, 선택한 계절 저장
+	private List<String> toSeasonList(String[] seasons) {
+		List<String> list = new ArrayList<String>();
+		if (seasons == null) {
+			return list;
+		}
+		for (int i = 0; i < seasons.length; i++) {
+			list.add(seasons[i]);
+		}
+		return list;
 	}
 }

@@ -24,13 +24,18 @@ public class ClosetService {
 		searchVO.pageSetting();
 		return dao.getClosetList(searchVO);
 	}
+
 	// 게시글 작성
 	public void writeCloset(ClosetVO closet) throws Exception{
 		int result = dao.writeCloset(closet);
 		if(result == 0) {
 			throw new Exception();
 		}
+
+		// 작성된 글 번호로 계절 저장
+		saveSeasons(closet);
 	}
+
 	// 게시글 상세보기
 	public ClosetVO getCloset(int closetNo) throws Exception{
 		ClosetVO result = dao.getCloset(closetNo);
@@ -38,8 +43,21 @@ public class ClosetService {
 		if(result == null) {
 			throw new Exception();
 		}
+		// 상세 조회 후, 그 글의 계절 목록을 붙이기
+		result.setSeasonList(dao.selectClosetSeason(closetNo));
 		return result;
 	}
+
+	// 게시글 수정
+	public void updateCloset(ClosetVO closet) throws Exception {
+		int result = dao.updateCloset(closet);
+		if (result == 0) {
+			throw new Exception();
+		}
+		// 수정된 글의 계절을 재저장
+		saveSeasons(closet);
+	}
+
 	// 게시글 삭제
 	public void deleteCloset(ClosetVO closet) throws Exception {
 		int result = dao.deleteCloset(closet);
@@ -47,11 +65,23 @@ public class ClosetService {
 			throw new Exception();
 		}
 	}
+
 	// 게시글 조회수
 	public void increaseHit(int closetNo) throws Exception{
 		int result = dao.increaseHit(closetNo);
 		if(result == 0) {
 			throw new Exception();
+		}
+	}
+
+	// 시즌 목록 저장
+	private void saveSeasons(ClosetVO closet) {
+		dao.deleteClosetSeason(closet.getClosetNo());
+		if (closet.getSeasonList() == null) {
+			return;
+		}
+		for (int i = 0; i < closet.getSeasonList().size(); i++) {
+			dao.insertClosetSeason(closet.getClosetNo(), closet.getSeasonList().get(i));
 		}
 	}
 	

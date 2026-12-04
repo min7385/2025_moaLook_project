@@ -1,6 +1,7 @@
 package com.future.my.closet.vo;
 
 import com.future.my.closet.enums.StyleType;
+import java.util.List;
 
 public class ClosetVO {
 	
@@ -12,6 +13,7 @@ public class ClosetVO {
 	private String createDate;
 	private String updateDate;
 	private Integer styleType;
+	private List<String> seasonList;
 	private String closetImgPath;
 	
 	public String getClosetImgPath() {
@@ -68,6 +70,12 @@ public class ClosetVO {
 	public void setStyleType(Integer styleType) {
 		this.styleType = styleType;
 	}
+	public List<String> getSeasonList() {
+		return seasonList;
+	}
+	public void setSeasonList(List<String> seasonList) {
+		this.seasonList = seasonList;
+	}
 	
 	// 메서드 추가: input 태그의 value를 텍스트로 변환 
     public String getStyleTypeName() {
@@ -81,7 +89,7 @@ public class ClosetVO {
 	public String toString() {
 		return "ClosetVO [closetNo=" + closetNo + ", closetTitle=" + closetTitle + ", closetContent=" + closetContent
 				+ ", memId=" + memId + ", memName=" + memName + ", createDate=" + createDate + ", updateDate="
-				+ updateDate + ", styleType=" + styleType + ", closetImgPath=" + closetImgPath + "]";
+				+ updateDate + ", styleType=" + styleType + ", closetImgPath=" + closetImgPath +  ", seasonList=" + seasonList + "]";
 	}
 
 }

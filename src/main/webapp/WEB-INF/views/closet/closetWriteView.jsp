@@ -81,19 +81,42 @@
                                 <label for="closetTitle" class="form-label">제목</label>
                                 <input class="form-control" id="closetTitle" name="closetTitle" type="text" required />
                             </div>
-<!-- 필요없어보여서 일단 주석처리                            <div class="mb-3">
+                            
+                            <div class="mb-3">
                                 <label for="closetContent" class="form-label">내용</label>
                                 <textarea class="form-control" id="closetContent" name="closetContent" rows="5" required style="height: 20rem"></textarea>
-                            </div> -->
+                            </div>
                             
                             <div class="mb-3 image-upload-section"> <%-- <-- 이 div에 image-upload-section 클래스가 올바르게 적용되었습니다. --%>
                                 <input class="form-control" type="file" id="closetImg" name="closetImg" accept="image/*">
                                 <div id="imagePreviewContainer" class="mt-2">
                                     </div>
                             </div>
-
+                            
+                            <!-- 계절 선택 -->
                             <div class="mb-3">
-                                <label class="form-label d-block">스타일 선택</label>
+                                <label class="form-label d-block">계절</label>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="season" id="writeSeasonSpring" value="봄">
+                                    <label class="form-check-label" for="writeSeasonSpring">봄</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="season" id="writeSeasonSummer" value="여름">
+                                    <label class="form-check-label" for="writeSeasonSummer">여름</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="season" id="writeSeasonFall" value="가을">
+                                    <label class="form-check-label" for="writeSeasonFall">가을</label>
+                                </div>
+                                <div class="form-check form-check-inline">
+                                    <input class="form-check-input" type="checkbox" name="season" id="writeSeasonWinter" value="겨울">
+                                    <label class="form-check-label" for="writeSeasonWinter">겨울</label>
+                                </div>
+                            </div>
+                            
+                            <!-- 스타일 선택 -->
+                            <div class="mb-3">
+                                <label class="form-label d-block">스타일</label>
                                 <div>
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="styleType" id="styleType1" value="1">
@@ -117,6 +140,7 @@
                                     </div>
                                 </div>
                             </div>
+                            
                             <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
                                 <button class="btn btn-primary btn-xl" type="submit">등록</button>
                                 <button class="btn btn-outline-secondary btn-xl" type="button" onclick="location.href='${pageContext.request.contextPath}/closetView'">취소</button>

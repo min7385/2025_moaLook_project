@@ -12,5 +12,13 @@ CREATE TABLE moalook.closet (
     use_yn          CHAR(1)       DEFAULT 'N' NOT NULL,
     style_type      NUMBER,
     closet_img_path VARCHAR2(500),
+    closet_content  VARCHAR2(2000),
     CONSTRAINT fk_closet_member FOREIGN KEY (mem_id) REFERENCES moalook.members (mem_id)
+);
+
+CREATE TABLE moalook.closet_season (
+    closet_no NUMBER       NOT NULL,
+    season    VARCHAR2(10) NOT NULL,
+    CONSTRAINT pk_closet_season PRIMARY KEY (closet_no, season),
+    CONSTRAINT fk_closet_season FOREIGN KEY (closet_no) REFERENCES moalook.closet (closet_no) ON DELETE CASCADE
 );
