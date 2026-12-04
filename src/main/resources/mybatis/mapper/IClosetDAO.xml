@@ -116,16 +116,23 @@
 		<if test="!@org.apache.commons.lang3.StringUtils@isBlank(searchCategory)">
 			AND bo_category = # {searchCategory}
 		</if>
-		<if test="season != null and season != ''">
+		<!-- 다중 Chips 적용 -->
+		<if test="season != null and season.size() > 0">
 			AND EXISTS (
 				SELECT 1
 				FROM closet_season s
 				WHERE s.closet_no = a.closet_no
-				AND s.season = #{season}
+				AND s.season IN
+				<foreach collection="season" item="s" open="(" separator="," close=")">
+					#{s}
+				</foreach>
 			)
 		</if>
-		<if test="styleType != null">
-			AND a.style_type = #{styleType}
+		<if test="styleType != null and styleType.size() > 0">
+			AND a.style_type IN
+			<foreach collection="styleType" item="st" open="(" separator="," close=")">
+				#{st}
+			</foreach>
 		</if>
 	</sql>
 

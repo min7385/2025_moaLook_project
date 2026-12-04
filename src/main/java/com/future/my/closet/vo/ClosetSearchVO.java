@@ -1,12 +1,14 @@
 package com.future.my.closet.vo;
 
+import java.util.List;
+
 public class ClosetSearchVO extends PagingVO {
 	
 	private String searchWord;
 	private String searchType;
 	private String searchCategory;
-	private String season;
-	private Integer styleType;
+	private List<String> season;
+	private List<Integer> styleType;
 	
 	public String getSearchWord() {
 		return searchWord;
@@ -27,16 +29,16 @@ public class ClosetSearchVO extends PagingVO {
 		this.searchCategory = searchCategory;
 	}
 
-	public String getSeason() {
+	public List<String> getSeason() {
 		return season;
 	}
-	public void setSeason(String season) {
+	public void setSeason(List<String> season) {
 		this.season = season;
 	}
-	public Integer getStyleType() {
+	public List<Integer> getStyleType() {
 		return styleType;
 	}
-	public void setStyleType(Integer styleType) {
+	public void setStyleType(List<Integer> styleType) {
 		this.styleType = styleType;
 	}
 	
