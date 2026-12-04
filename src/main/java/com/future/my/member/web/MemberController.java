@@ -10,6 +10,7 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.future.my.member.service.MemberService;
 import com.future.my.member.vo.MemberVO;
@@ -38,8 +39,8 @@ public class MemberController {
 		String pw = request.getParameter("memPw");
 		String name = request.getParameter("memName");
 		
-		System.out.println("memId = " + id);
-		System.out.println("memName = " + name);
+		System.out.println("회원가입 memId = " + id);
+		System.out.println("회원가입 memName = " + name);
 		
 		MemberVO member = new MemberVO(id, pw, name);
 		try {
@@ -53,12 +54,28 @@ public class MemberController {
 	}
 	
 	@RequestMapping("/loginDo")
-	public String loginDo(MemberVO member, HttpSession session, boolean remember, String fromUrl, HttpServletResponse response)
-			throws Exception{
+	public String loginDo(MemberVO member, HttpSession session, boolean remember, String fromUrl
+						, HttpServletResponse response, RedirectAttributes redirectAttributes) {
 		
-		System.out.println("id = " + member.getMemId());
+		System.out.println("로그인 시도 id = " + member.getMemId());
 		
-		MemberVO login = memberService.loginMember(member);
+		MemberVO login;
+		
+		// 2026.12.4 로그인 실패
+		try {
+			login = memberService.loginMember(member);
+		} catch (Exception e) {
+			if ("pw".equals(e.getMessage())) {
+				redirectAttributes.addFlashAttribute("msg", "비밀번호가 올바르지 않습니다.");
+			} else if ("lock".equals(e.getMessage())) {
+				redirectAttributes.addFlashAttribute("msg", "비밀번호를 5회 이상 틀려 로그인이 제한됩니다.<br>관리자에게 문의해주세요. ☎ 067-000-1234");
+			} else {
+				redirectAttributes.addFlashAttribute("msg", "아이디를 입력해주세요.");
+			}
+			
+
+			return "redirect:/registView";
+		}
 		
 		session.setAttribute("login", login);
 		

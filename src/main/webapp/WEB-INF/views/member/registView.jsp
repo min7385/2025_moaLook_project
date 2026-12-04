@@ -32,6 +32,9 @@
 	<div class="container">
 		<!-- Heading -->
 		<h1>로그인</h1>
+		<c:if test="${not empty msg}">
+			<p>${msg}</p>
+		</c:if>
 
 		<!-- Links -->
 		<ul class="links">
