@@ -14,6 +14,7 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.future.my.closet.service.ClosetService;
 import com.future.my.closet.vo.ClosetSearchVO;
@@ -144,7 +145,8 @@ public class ClosetController {
 	@RequestMapping("/closetUpdateDo")
 	public String closetUpdateDo(ClosetVO closet, HttpSession session,
 			@RequestParam(value = "closetImg", required = false) MultipartFile closetImg,
-			@RequestParam(value = "seasons", required = false) String[] seasons) throws Exception {
+			@RequestParam(value = "seasons", required = false) String[] seasons,
+			RedirectAttributes RedirectAttributes) throws Exception {
 		MemberVO login = (MemberVO) session.getAttribute("login");
 		if (login == null || login.getMemId() == null) {
 			return "redirect:/registView";
@@ -173,6 +175,7 @@ public class ClosetController {
 			}
 		}
 		closetService.updateCloset(closet);
+		RedirectAttributes.addFlashAttribute("msg", "변경사항이 저장되었습니다.");
 		return "redirect:/closetDetailView?closetNo=" + closet.getClosetNo();
 	}
 

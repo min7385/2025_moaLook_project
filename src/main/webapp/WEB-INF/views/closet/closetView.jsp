@@ -43,6 +43,34 @@
         <!-- Section-->
         <section class="py-5 flex-grow-1">
             <div class="container px-4 px-lg-5 mt-5">
+				<!-- 칩(계절·스타일) -->
+				<div class="d-flex flex-wrap gap-2 mb-2">
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${empty searchVO.season}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:if test='${not empty searchVO.styleType}'><c:param name='styleType' value='${searchVO.styleType}'/></c:if></c:url>">전체</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.season == '봄'}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='season' value='봄'/><c:if test='${not empty searchVO.styleType}'><c:param name='styleType' value='${searchVO.styleType}'/></c:if></c:url>">봄</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.season == '여름'}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='season' value='여름'/><c:if test='${not empty searchVO.styleType}'><c:param name='styleType' value='${searchVO.styleType}'/></c:if></c:url>">여름</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.season == '가을'}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='season' value='가을'/><c:if test='${not empty searchVO.styleType}'><c:param name='styleType' value='${searchVO.styleType}'/></c:if></c:url>">가을</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.season == '겨울'}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='season' value='겨울'/><c:if test='${not empty searchVO.styleType}'><c:param name='styleType' value='${searchVO.styleType}'/></c:if></c:url>">겨울</a>
+				</div>
+				<div class="d-flex flex-wrap gap-2 mb-4">
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${empty searchVO.styleType}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:if test='${not empty searchVO.season}'><c:param name='season' value='${searchVO.season}'/></c:if></c:url>">전체</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.styleType == 1}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='styleType' value='1'/><c:if test='${not empty searchVO.season}'><c:param name='season' value='${searchVO.season}'/></c:if></c:url>">캐주얼/비즈니스 캐주얼</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.styleType == 2}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='styleType' value='2'/><c:if test='${not empty searchVO.season}'><c:param name='season' value='${searchVO.season}'/></c:if></c:url>">댄디/미니멀</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.styleType == 3}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='styleType' value='3'/><c:if test='${not empty searchVO.season}'><c:param name='season' value='${searchVO.season}'/></c:if></c:url>">클래식</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.styleType == 4}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='styleType' value='4'/><c:if test='${not empty searchVO.season}'><c:param name='season' value='${searchVO.season}'/></c:if></c:url>">스트릿/빈티지</a>
+					<a class="btn btn-sm rounded-pill <c:choose><c:when test="${searchVO.styleType == 5}">btn-dark</c:when><c:otherwise>btn-outline-dark</c:otherwise></c:choose>"
+					href="<c:url value='/closetView'><c:param name='curPage' value='1'/><c:param name='styleType' value='5'/><c:if test='${not empty searchVO.season}'><c:param name='season' value='${searchVO.season}'/></c:if></c:url>">스포티</a>
+				</div>
+
                 <div class="row gx-4 gx-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     <!-- closetList의 데이터 수만큼 갤러리 카드를 반복하여 생성 -->
                     <c:forEach items="${closetList}" var="closet">
@@ -93,6 +121,12 @@
 	                                <c:param name="searchType" value="${searchVO.searchType}"/>
 	                                <c:param name="searchWord" value="${searchVO.searchWord}"/>
 	                                <c:param name="searchCategory" value="${searchVO.searchCategory}"/>
+									<c:if test="${not empty searchVO.season}">
+										<c:param name="season" value="${searchVO.season}"/>
+									</c:if>
+									<c:if test="${not empty searchVO.styleType}">
+										<c:param name="styleType" value="${searchVO.styleType}"/>
+									</c:if>
 	                            </c:url>" aria-label="Previous">
 	                                <span aria-hidden="true">&laquo;</span>
 	                            </a>
@@ -108,6 +142,12 @@
 	                                <c:param name="searchType" value="${searchVO.searchType}"/>
 	                                <c:param name="searchWord" value="${searchVO.searchWord}"/>
 	                                <c:param name="searchCategory" value="${searchVO.searchCategory}"/>
+									<c:if test="${not empty searchVO.season}">
+										<c:param name="season" value="${searchVO.season}"/>
+									</c:if>
+									<c:if test="${not empty searchVO.styleType}">
+										<c:param name="styleType" value="${searchVO.styleType}"/>
+									</c:if>
 	                            </c:url>">${i}</a>
 	                        </li>
 	                    </c:forEach>
@@ -121,6 +161,12 @@
 	                                <c:param name="searchType" value="${searchVO.searchType}"/>
 	                                <c:param name="searchWord" value="${searchVO.searchWord}"/>
 	                                <c:param name="searchCategory" value="${searchVO.searchCategory}"/>
+									<c:if test="${not empty searchVO.season}">
+										<c:param name="season" value="${searchVO.season}"/>
+									</c:if>
+									<c:if test="${not empty searchVO.styleType}">
+										<c:param name="styleType" value="${searchVO.styleType}"/>
+									</c:if>
 	                            </c:url>" aria-label="Next">
 	                                <span aria-hidden="true">&raquo;</span>
 	                            </a>

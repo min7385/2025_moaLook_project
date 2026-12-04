@@ -68,7 +68,7 @@ public class MemberController {
 			if ("pw".equals(e.getMessage())) {
 				redirectAttributes.addFlashAttribute("msg", "비밀번호가 올바르지 않습니다.");
 			} else if ("lock".equals(e.getMessage())) {
-				redirectAttributes.addFlashAttribute("msg", "비밀번호를 5회 이상 틀려 로그인이 제한됩니다.<br>관리자에게 문의해주세요. ☎ 067-000-1234");
+				redirectAttributes.addFlashAttribute("alertMsg", "비밀번호를 5회 이상 틀려 로그인이 제한됩니다.\\n관리자에게 문의해주세요. ☎ 067-000-1234");
 			} else {
 				redirectAttributes.addFlashAttribute("msg", "아이디를 입력해주세요.");
 			}

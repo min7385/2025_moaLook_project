@@ -35,6 +35,11 @@
 		<c:if test="${not empty msg}">
 			<p>${msg}</p>
 		</c:if>
+		<c:if test="${not empty alertMsg}">
+			<script>
+				alert("${alertMsg}");
+			</script>
+		</c:if>
 
 		<!-- Links -->
 		<ul class="links">

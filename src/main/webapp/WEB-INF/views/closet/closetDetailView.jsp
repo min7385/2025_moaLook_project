@@ -56,11 +56,36 @@
                         <c:choose>
                             <c:when test="${sessionScope.login.memId eq closet.memId}">
                                 <form action="<c:url value='/closetUpdateDo'/>" method="post" enctype="multipart/form-data">
+                                    <!-- 변경사항 저장 msg -->
+                                    <c:if test="${not empty msg}">
+                                        <script>
+                                            alert("${msg}");
+                                        </script>
+                                    </c:if>
+
                                     <input type="hidden" name="closetNo" value="${closet.closetNo}">
+
+                                    <!-- 제목 및 내용 -->
                                     <div class="mb-3">
                                         <label for="detailTitle" class="form-label">제목</label>
                                         <input class="form-control" id="detailTitle" name="closetTitle" type="text" required value="${closet.closetTitle}">
                                     </div>
+                                    <div class="mb-3">
+                                        <label for="detailContent" class="form-label">내용</label>
+                                        <textarea class="form-control" id="detailContent" name="closetContent" rows="5">${closet.closetContent}</textarea>
+                                    </div>
+                                    
+                                    <!-- 이미지 첨부 -->
+                                    <div class="mb-3">
+                                        <label for="detailImg" class="form-label">이미지</label>
+                                        <div class="input-group">
+                                            <button type="button" class="btn btn-outline-secondary" onclick="document.getElementById('detailImg').click()">파일 선택</button>
+                                            <input type="text" class="form-control" id="detailImgName" readonly value="${closet.closetImgPath}" placeholder="선택된 파일 없음">
+                                        </div>
+                                        <input class="d-none" type="file" id="detailImg" name="closetImg" accept="image/*" onchange="if (this.files.length > 0) { document.getElementById('detailImgName').value = this.files[0].name; }">
+                                    </div>
+
+                                    <!-- 계절 chkBox -->
                                     <div class="mb-3">
                                         <label class="form-label d-block">계절</label>
                                         <div class="form-check form-check-inline">
@@ -80,6 +105,8 @@
                                             <label class="form-check-label" for="detailSeasonWinter">겨울</label>
                                         </div>
                                     </div>
+
+                                    <!-- 스타일 type radio -->
                                     <div class="mb-3">
                                         <label class="form-label d-block">스타일</label>
                                         <div class="form-check">
@@ -103,44 +130,27 @@
                                             <label class="form-check-label" for="detailStyle5">스포티</label>
                                         </div>
                                     </div>
-                                    <div class="mb-3">
-                                        <label for="detailContent" class="form-label">내용</label>
-                                        <textarea class="form-control" id="detailContent" name="closetContent" rows="5">${closet.closetContent}</textarea>
+                                    <div class="d-flex gap-2">
+                                        <button type="submit" class="btn btn-outline-dark">저장</button>
+                                        <button type="submit" class="btn btn-outline-danger" formaction="<c:url value='/closetDeleteDo'/>">삭제</button>
+                                        <a class="btn btn-outline-dark" href="<c:url value='/closetView'/>">목록으로</a>
                                     </div>
-                                    <div class="mb-3">
-                                        <label for="detailImg" class="form-label">이미지</label>
-                                        <input class="form-control" type="file" id="detailImg" name="closetImg" accept="image/*">
-                                    </div>
-                                    <button type="submit" class="btn btn-outline-dark">저장</button>
                                 </form>
                             </c:when>
                             <c:otherwise>
                                 <h2 class="fw-bolder mb-3">${closet.closetTitle}</h2>
-                                <p class="mb-3"><span class="badge bg-secondary">${closet.styleTypeName}</span></p>
-                                <p class="mb-3">
-                                    <c:forEach var="s" items="${closet.seasonList}" varStatus="st">${s}<c:if test="${!st.last}">, </c:if></c:forEach>
-                                </p>
                                 <div class="mb-4">
                                     <div class="form-label d-block text-muted">내용</div>
                                     <p class="mb-0" style="white-space: pre-wrap;">${closet.closetContent}</p>
                                 </div>
+                                <p class="mb-3">
+                                    <c:forEach var="s" items="${closet.seasonList}" varStatus="st">${s}<c:if test="${!st.last}">, </c:if></c:forEach>
+                                </p>
+                                <p class="mb-3"><span class="badge bg-secondary">${closet.styleTypeName}</span></p>
+                                <a class="btn btn-outline-dark" href="<c:url value='/closetView'/>">목록으로</a>
                             </c:otherwise>
                         </c:choose>
-
-                        <p class="text-muted mb-4">${closet.memName} · ${closet.createDate}</p>
-
-                        <div class="mb-4">
-                            <div class="form-label d-block text-muted">내용</div>
-                            <p class="mb-0" style="white-space: pre-wrap;">${closet.closetContent}</p>
-                        </div>
-
-                        <a class="btn btn-outline-dark" href="<c:url value="/closetView"/>">목록으로</a>
-                        <c:if test="${sessionScope.login.memId eq closet.memId}">
-                        <form action="<c:url value='/closetDeleteDo'/>" method="post" class="d-inline">
-                            <input type="hidden" name="closetNo" value="${closet.closetNo}">
-                            <button type="submit" class="btn btn-outline-danger ms-2">삭제</button>
-                        </form>
-                    </c:if>
+                        <!-- <p class="text-muted mb-4">${closet.memName} · ${closet.createDate}</p> -->      
                     </div>
                 </div>
             </div>

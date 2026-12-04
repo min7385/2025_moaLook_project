@@ -27,6 +27,7 @@
 		FROM 
 		    closet a, members b
 		WHERE a.mem_id = b.mem_id
+		<include refid="closetSearch"></include>
 		ORDER BY closet_no DESC
 		<include refid="postPage"></include>
 	</select>
@@ -94,7 +95,7 @@
 	<!-- 페이징 처리를 위한 전체 카운트 조회 -->
 	<select id="getTotalRowCount" parameterType="com.future.my.closet.vo.ClosetSearchVO" resultType="int">
 		SELECT count(*)
-		FROM closet
+		FROM closet a
 		WHERE 1=1
 		<include refid="closetSearch"></include>
 	</select>
@@ -114,6 +115,17 @@
 		</if>
 		<if test="!@org.apache.commons.lang3.StringUtils@isBlank(searchCategory)">
 			AND bo_category = # {searchCategory}
+		</if>
+		<if test="season != null and season != ''">
+			AND EXISTS (
+				SELECT 1
+				FROM closet_season s
+				WHERE s.closet_no = a.closet_no
+				AND s.season = #{season}
+			)
+		</if>
+		<if test="styleType != null">
+			AND a.style_type = #{styleType}
 		</if>
 	</sql>
 
