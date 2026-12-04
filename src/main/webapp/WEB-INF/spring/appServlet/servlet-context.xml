@@ -19,7 +19,7 @@
 	<resources mapping="/js/**" location="/resources/js/" />
 	
 	<!-- 파일 업로드 시 저장될 물리적 위치 -->
-	<resources mapping="/uploaded_images/**" location="file:/data/upload/" />
+	<!-- <resources mapping="/uploaded_images/**" location="file:/data/upload/" /> -->
 	
 	<!-- Resolves views selected for rendering by @Controllers to .jsp resources in the /WEB-INF/views directory -->
 	<beans:bean class="org.springframework.web.servlet.view.InternalResourceViewResolver">

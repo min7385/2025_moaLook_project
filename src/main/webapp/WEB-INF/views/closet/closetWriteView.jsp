@@ -120,23 +120,23 @@
                                 <div>
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="styleType" id="styleType1" value="1">
-                                        <label class="form-check-label" for="styleOption1">캐주얼/비즈니스 캐주얼</label>
+                                        <label class="form-check-label" for="styleType1">캐주얼/비즈니스 캐주얼</label>
                                     </div>
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="styleType" id="styleType2" value="2">
-                                        <label class="form-check-label" for="styleOption2">댄디/미니멀</label>
+                                        <label class="form-check-label" for="styleType2">댄디/미니멀</label>
                                     </div>
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="styleType" id="styleType3" value="3">
-                                        <label class="form-check-label" for="styleOption3">클래식</label>
+                                        <label class="form-check-label" for="styleType3">클래식</label>
                                     </div>
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="styleType" id="styleType4" value="4">
-                                        <label class="form-check-label" for="styleOption4">스트릿/빈티지</label>
+                                        <label class="form-check-label" for="styleType4">스트릿/빈티지</label>
                                     </div>
                                     <div class="form-check">
                                         <input class="form-check-input" type="radio" name="styleType" id="styleType5" value="5">
-                                        <label class="form-check-label" for="styleOption5">스포티</label>
+                                        <label class="form-check-label" for="styleType5">스포티</label>
                                     </div>
                                 </div>
                             </div>

@@ -64,15 +64,16 @@
                                     </c:if>
 
                                     <input type="hidden" name="closetNo" value="${closet.closetNo}">
+                                    <input type="hidden" name="csrfToken" value="<c:out value='${csrfToken}'/>">
 
                                     <!-- 제목 및 내용 -->
                                     <div class="mb-3">
                                         <label for="detailTitle" class="form-label">제목</label>
-                                        <input class="form-control" id="detailTitle" name="closetTitle" type="text" required value="${closet.closetTitle}">
+                                        <input class="form-control" id="detailTitle" name="closetTitle" type="text" required value="<c:out value='${closet.closetTitle}'/>">
                                     </div>
                                     <div class="mb-3">
                                         <label for="detailContent" class="form-label">내용</label>
-                                        <textarea class="form-control" id="detailContent" name="closetContent" rows="5">${closet.closetContent}</textarea>
+                                        <textarea class="form-control" id="detailContent" name="closetContent" rows="5"><c:out value="${closet.closetContent}"/></textarea>
                                     </div>
                                     
                                     <!-- 이미지 첨부 -->
@@ -138,10 +139,10 @@
                                 </form>
                             </c:when>
                             <c:otherwise>
-                                <h2 class="fw-bolder mb-3">${closet.closetTitle}</h2>
+                                <h2 class="fw-bolder mb-3"><c:out value="${closet.closetTitle}"/></h2>
                                 <div class="mb-4">
                                     <div class="form-label d-block text-muted">내용</div>
-                                    <p class="mb-0" style="white-space: pre-wrap;">${closet.closetContent}</p>
+                                    <p class="mb-0" style="white-space: pre-wrap;"><c:out value="${closet.closetContent}"/></p>
                                 </div>
                                 <p class="mb-3">
                                     <c:forEach var="s" items="${closet.seasonList}" varStatus="st">${s}<c:if test="${!st.last}">, </c:if></c:forEach>

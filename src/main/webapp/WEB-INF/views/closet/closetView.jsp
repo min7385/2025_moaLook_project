@@ -91,7 +91,7 @@
 	                            <div class="card-body p-3">
 	                                <div class="text-center">
                                 		<!-- Look image -->	
-	                                    <h5 class="fw-bolder closet-title-ellipsis" title="${closet.closetTitle}">${closet.closetTitle}</h5>
+	                                    <h5 class="fw-bolder closet-title-ellipsis" title="<c:out value='${closet.closetTitle}'/>"><c:out value="${closet.closetTitle}"/></h5>
 	                                    <h6>${closet.styleTypeName}</h6>
 	                                    <h6>${closet.createDate}</h6>                              	
 	                                </div>
