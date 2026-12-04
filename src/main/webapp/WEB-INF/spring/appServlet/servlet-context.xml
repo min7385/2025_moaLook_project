@@ -12,6 +12,11 @@
 	<!-- Enables the Spring MVC @Controller programming model -->
 	<annotation-driven />
 
+	<!-- 2026.12.4 옷장 주소는 로그인 후에만 진입 -->
+	<interceptors>
+		<beans:bean class="com.future.my.closet.web.LoginInterceptor" />
+	</interceptors>
+
 	<!-- Handles HTTP GET requests for /resources/** by efficiently serving up static resources in the ${webappRoot}/resources directory -->
 	<resources mapping="/resources/**" location="/resources/" />
 	<resources mapping="/assets/**" location="/resources/assets/" />

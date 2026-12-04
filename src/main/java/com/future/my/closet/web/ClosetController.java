@@ -33,12 +33,7 @@ public class ClosetController {
 	
 	@RequestMapping("/closetView")
 	// 기존 closetView 메서드를 페이징 및 검색 기능을 포함하도록 변경
-	public String closetView(Model model, HttpSession session, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
-		
-		MemberVO login = (MemberVO) session.getAttribute("login");
-		if (login == null || login.getMemId() == null) {
-			return "redirect:/registView";
-		}
+	public String closetView(Model model, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
 
 		List<ClosetVO> closetList = closetService.getClosetList(searchVO);
 		model.addAttribute("closetList", closetList);
@@ -63,12 +58,7 @@ public class ClosetController {
 	}
 	
 	@RequestMapping("/closetWriteView")
-	public String closetWriteView(HttpSession session) {
-		
-		if(session.getAttribute("login") == null) {
-			return "redirect:/registView";
-		}
-		
+	public String closetWriteView() {
 		return "closet/closetWriteView";
 	}
 	
@@ -76,74 +66,20 @@ public class ClosetController {
 	public String closetWriteDo(ClosetVO closet, HttpSession session
 							, @RequestParam(value = "closetImg", required = false) MultipartFile closetImg
 							, @RequestParam(value = "season", required = false) String[] seasons) throws Exception {
-		MemberVO login = (MemberVO) session.getAttribute("login");
-		if(login == null) {
-			return "redirect:/loginView";
-		}
+		MemberVO login = requireLogin(session);
 		closet.setMemId(login.getMemId());
 		
 		System.out.println("closetTitle = " + closet.getClosetTitle());
 		System.out.println("styleType = " + closet.getStyleType());
 		
 		// 파일 업로드 처리 로직 시작
-		if(closetImg != null && !closetImg.isEmpty()) {
-			// 1. 파일이 저장될 서버의 물리적 경로 설정
-			// 실제 운영 환경에서는 이 경로를 외부 설정 파일(properties)에서 읽어오기를 권장.
-			// 웹 서버(톰캣)가 접근 가능한 경로로 설정
-			String uploadPath = "/data/upload/";
-			// 2. 업로드 디렉토리가 없으면 생성(필수)
-			File uploadDir = new File(uploadPath);
-			if(!uploadDir.exists()) {
-				uploadDir.mkdirs();
-			}
-			
-			// 3. 원본 파일명 가져오기
-			// String originalFileName = closetImg.getOriginalFilename();
-			
-			// // 4. 고유 파일명 생성(UUID 사용)
-			// // 파일 확장자 추출
-			// String fileExtension = "";
-			// int dotIndex = originalFileName.lastIndexOf(".");
-			// if(dotIndex > 0 && dotIndex < originalFileName.length() -1) {
-			// 	fileExtension = originalFileName.substring(dotIndex);
-			// }
-			// // UUID와 현재 시간 조합
-			// String storedFileName = System.currentTimeMillis() + "_" + UUID.randomUUID().toString() + fileExtension;
-			
-			// // 5. 서버에 저장할 파일 객체 생성
-			// File destFile = new File(uploadPath + storedFileName);
-			
-
-			// try {
-			// 	// 6. 파일 저장 실행
-			// 	closetImg.transferTo(destFile);
-				
-			// 	// 7. ClosetVO에 저장된 파일 정보 설정
-			// 	closet.setClosetImgPath(storedFileName);
-			// 	System.out.println("이미지 파일이 성공적으로 저장됨: " + destFile.getAbsolutePath());
-
-			// } catch (Exception e) {
-			// 	e.printStackTrace();
-			// }
-
-			// 2026.12.4 new 파일 업로드
-			String fileExtension = imageExtension(closetImg.getOriginalFilename());
-			if (fileExtension == null) {
-				closet.setClosetImgPath(null);
-			} else {
-				String storedFileName = System.currentTimeMillis() + "_" + UUID.randomUUID().toString() + fileExtension;
-				File destFile = new File(uploadPath + storedFileName);
-				try {
-					closetImg.transferTo(destFile);
-					closet.setClosetImgPath(storedFileName);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
-		}else {
+		if (closetImg == null || closetImg.isEmpty()) {
 			// 파일이 업로드 되지 않았거나 비어있는 경우
 			System.out.println("이미지 파일이 업로드 되지 않았거나 비어있습니다");
 			closet.setClosetImgPath(null);
+		} else {
+			// 2026.12.4 new 파일 업로드
+			closet.setClosetImgPath(saveUploadedImage(closetImg));
 		}
 		// 파일 업로드 처리 로직 종료
 		
@@ -155,11 +91,6 @@ public class ClosetController {
 	
 	@RequestMapping("/closetDetailView")
 	public String closetDetailView(int closetNo, HttpSession session, Model model) throws Exception{
-		MemberVO login = (MemberVO) session.getAttribute("login");
-		if (login == null || login.getMemId() == null){
-			return "redirect:/registView";
-		}
-
 		// 2026.12.4 이 화면에서 연 수정·삭제만 통과시키는 값
 		String csrfToken = UUID.randomUUID().toString();
 		session.setAttribute("csrfToken", csrfToken);
@@ -177,10 +108,7 @@ public class ClosetController {
 			@RequestParam(value = "csrfToken", required = false) String csrfToken,
 			@RequestParam(value = "seasons", required = false) String[] seasons,
 			RedirectAttributes RedirectAttributes) throws Exception {
-		MemberVO login = (MemberVO) session.getAttribute("login");
-		if (login == null || login.getMemId() == null) {
-			return "redirect:/registView";
-		}
+		MemberVO login = requireLogin(session);
 
 		// 2026.12.4 상세 화면에서 발급한 값과 다르면 수정하지 않음
 		if (!isValidCsrf(session, csrfToken)) {
@@ -190,39 +118,10 @@ public class ClosetController {
 		closet.setMemId(login.getMemId());
 		closet.setSeasonList(toSeasonList(seasons));
 
-		if (closetImg != null && !closetImg.isEmpty()) {
-			String uploadPath = "/data/upload/";
-			File uploadDir = new File(uploadPath);
-			if (!uploadDir.exists()) {
-				uploadDir.mkdirs();
-			}
-			// String originalFileName = closetImg.getOriginalFilename();
-			// String fileExtension = "";
-			// int dotIndex = originalFileName.lastIndexOf(".");
-			// if (dotIndex > 0 && dotIndex < originalFileName.length() - 1) {
-			// 	fileExtension = originalFileName.substring(dotIndex);
-			// }
-			// String storedFileName = System.currentTimeMillis() + "_" + UUID.randomUUID().toString() + fileExtension;
-			// File destFile = new File(uploadPath + storedFileName);
-			// try {
-			// 	closetImg.transferTo(destFile);
-			// 	closet.setClosetImgPath(storedFileName);
-			// } catch (Exception e) {
-			// 	e.printStackTrace();
-			// }
-			
-			// 2026.12.4 new 파일업로드
-			String fileExtension = imageExtension(closetImg.getOriginalFilename());
-			if (fileExtension != null) {
-				String storedFileName = System.currentTimeMillis() + "_" + UUID.randomUUID().toString() + fileExtension;
-				File destFile = new File(uploadPath + storedFileName);
-				try {
-					closetImg.transferTo(destFile);
-					closet.setClosetImgPath(storedFileName);
-				} catch (Exception e) {
-					e.printStackTrace();
-				}
-			}
+		// 2026.12.4 new 파일업로드
+		String storedFileName = saveUploadedImage(closetImg);
+		if (storedFileName != null) {
+			closet.setClosetImgPath(storedFileName);
 		}
 		closetService.updateCloset(closet);
 		RedirectAttributes.addFlashAttribute("msg", "변경사항이 저장되었습니다.");
@@ -232,10 +131,7 @@ public class ClosetController {
 	@RequestMapping("/closetDeleteDo")
 	public String closetDeleteDo(int closetNo, HttpSession session,
 								@RequestParam(value = "csrfToken", required = false) String csrfToken) throws Exception {
-		MemberVO login = (MemberVO) session.getAttribute("login");
-		if (login == null || login.getMemId() == null){
-			return "redirect:/registView";
-		}
+		MemberVO login = requireLogin(session);
 
 		// 2026.12.4 상세 화면에서 발급한 값과 다르면 삭제하지 않음
 		if (!isValidCsrf(session, csrfToken)) {
@@ -260,6 +156,44 @@ public class ClosetController {
 			list.add(seasons[i]);
 		}
 		return list;
+	}
+
+	private MemberVO requireLogin(HttpSession session) {
+		MemberVO login = (MemberVO) session.getAttribute("login");
+		if (login == null || login.getMemId() == null) {
+			return null;
+		}
+		return login;
+	}
+
+	// 2026.12.4 이미지 파일만 저장하고 저장된 파일명을 반환
+	private String saveUploadedImage(MultipartFile closetImg) {
+		if (closetImg == null || closetImg.isEmpty()) {
+			return null;
+		}
+		// 1. 파일이 저장될 서버의 물리적 경로 설정
+		// 실제 운영 환경에서는 이 경로를 외부 설정 파일(properties)에서 읽어오기를 권장.
+		// 웹 서버(톰캣)가 접근 가능한 경로로 설정
+		String uploadPath = "/data/upload/";
+		// 2. 업로드 디렉토리가 없으면 생성(필수)
+		File uploadDir = new File(uploadPath);
+		if (!uploadDir.exists()) {
+			uploadDir.mkdirs();
+		}
+		String fileExtension = imageExtension(closetImg.getOriginalFilename());
+		if (fileExtension == null) {
+			return null;
+		}
+		// UUID와 현재 시간 조합
+		String storedFileName = System.currentTimeMillis() + "_" + UUID.randomUUID().toString() + fileExtension;
+		File destFile = new File(uploadPath + storedFileName);
+		try {
+			closetImg.transferTo(destFile);
+			return storedFileName;
+		} catch (Exception e) {
+			e.printStackTrace();
+			return null;
+		}
 	}
 
 	// 2026.12.4 확장자 jpg, jpeg, png, gif, webp만 허용
