@@ -33,17 +33,15 @@
 		<!-- Heading -->
 		<h1>로그인</h1>
 		<c:if test="${not empty msg}">
-			<p>${msg}</p>
+			<input type="hidden" id="loginMsg" data-target="${msgTarget}" value="<c:out value='${msg}'/>" />
 		</c:if>
 		<c:if test="${not empty alertMsg}">
-			<script>
-				alert("${alertMsg}");
-			</script>
+			<input type="hidden" id="noticeModalMsg" value="<c:out value='${alertMsg}'/>" />
 		</c:if>
 
 		<!-- Links -->
 		<ul class="links">
-			<li><a href="#" id="signin">로그인</a></li>
+			<li class="active"><a href="#" id="signin">로그인</a></li>
 			<li><a href="#" id="signup">회원가입</a></li>
 			<li><a href="#" id="reset">초기화</a></li>
 		</ul>
@@ -60,7 +58,7 @@
 			</div>
 			<!-- repeat password input -->
 			<div class="input__block">
-				<input type="text" placeholder="닉네임" class="input" id="name" name="memName" style="display: none; opacity: 0;" />
+				<input type="text" placeholder="닉네임" class="input is-hidden" id="name" name="memName" disabled />
 			</div>
 			<!-- password remember checkbox -->
 			<div class="form-floating mb-3">
@@ -90,6 +88,7 @@
 
 	<!-- JS 파일 -->
 	<script src="${pageContext.request.contextPath}/resources/js/registView.js"></script>
+	<jsp:include page="/WEB-INF/inc/noticeModal.jsp"></jsp:include>
 	
 </body>
 </html>

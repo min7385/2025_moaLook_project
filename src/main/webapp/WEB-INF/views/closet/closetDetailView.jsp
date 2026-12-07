@@ -41,16 +41,16 @@
             <div class="container px-4 px-lg-5">
                 <div class="row gx-5 align-items-start">
                     <div class="col-lg-5 mb-4">
-                        <c:if test="${not empty closet.closetImgPath}">
-                            <img src="${pageContext.request.contextPath}/uploaded_images/${closet.closetImgPath}"
-                                 class="img-fluid rounded" alt="옷 이미지"
-                                 style="width: 100%; max-height: 640px; object-fit: contain;">
-                        </c:if>
-                        <c:if test="${empty closet.closetImgPath}">
-                            <img src="${pageContext.request.contextPath}/resources/img/default_closet_img.png"
-                                 class="img-fluid rounded" alt="기본 이미지"
-                                 style="width: 100%; max-height: 640px; object-fit: cover;">
-                        </c:if>
+                        <div class="card closet-detail-image">
+                            <c:if test="${not empty closet.closetImgPath}">
+                                <img src="${pageContext.request.contextPath}/uploaded_images/${closet.closetImgPath}"
+                                     class="rounded" alt="옷 이미지">
+                            </c:if>
+                            <c:if test="${empty closet.closetImgPath}">
+                                <img src="${pageContext.request.contextPath}/resources/img/default_closet_img.png"
+                                     class="rounded" alt="기본 이미지">
+                            </c:if>
+                        </div>
                     </div>
                     <div class="col-lg-7">
                         <c:choose>
@@ -58,9 +58,7 @@
                                 <form action="<c:url value='/closetUpdateDo'/>" method="post" enctype="multipart/form-data">
                                     <!-- 변경사항 저장 msg -->
                                     <c:if test="${not empty msg}">
-                                        <script>
-                                            alert("${msg}");
-                                        </script>
+                                        <input type="hidden" id="noticeModalMsg" value="<c:out value='${msg}'/>" />
                                     </c:if>
 
                                     <input type="hidden" name="closetNo" value="${closet.closetNo}">
@@ -159,7 +157,19 @@
 
         <jsp:include page="/WEB-INF/inc/footer.jsp"></jsp:include>
 
+        <jsp:include page="/WEB-INF/inc/noticeModal.jsp"></jsp:include>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
+        <style>
+            .closet-detail-image {
+                height: 640px;
+                overflow: hidden;
+            }
+            .closet-detail-image img {
+                width: 100%;
+                height: 100%;
+                object-fit: contain;
+            }
+        </style>
     </body>
 </html>

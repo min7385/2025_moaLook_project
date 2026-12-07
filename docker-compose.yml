@@ -5,9 +5,8 @@ services:
       ORACLE_PASSWORD: ${ORACLE_PASSWORD}
       APP_USER: moalook
       APP_USER_PASSWORD: ${DB_PASSWORD}
-    ports:
-      - "1521:1521"
     volumes:
+      - oracle-data:/opt/oracle/oradata
       - ./schema.sql:/container-entrypoint-initdb.d/schema.sql
 
   app:
@@ -22,3 +21,6 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
     depends_on:
       - oracle
+
+volumes:
+  oracle-data:

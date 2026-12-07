@@ -1,0 +1,57 @@
+.notice-modal{
+  position:fixed;
+  inset:0;
+  z-index:2000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:1rem;
+}
+.notice-modal[hidden]{
+  display:none;
+}
+.notice-modal__overlay{
+  position:absolute;
+  inset:0;
+  background:rgba(90, 90, 90, 0.55);
+}
+.notice-modal__dialog{
+  position:relative;
+  width:100%;
+  max-width:480px;
+  background:#fff;
+  border-radius:12px;
+  box-shadow:0 8px 24px rgba(0, 0, 0, 0.18);
+}
+.notice-modal__header{
+  position:relative;
+  padding:1.25rem 3rem 0.5rem;
+}
+.notice-modal__title{
+  margin:0;
+  text-align:center;
+  font-size:1.25rem;
+  font-weight:700;
+}
+.notice-modal__x{
+  position:absolute;
+  top:1rem;
+  right:1rem;
+  border:none;
+  background:transparent;
+  font-size:1.5rem;
+  line-height:1;
+  cursor:pointer;
+  color:#222;
+}
+.notice-modal__body{
+  margin:0;
+  padding:0.75rem 1.5rem 1.25rem;
+  text-align:center;
+  line-height:1.6;
+  white-space:pre-line;
+}
+.notice-modal__footer{
+  min-height:2.5rem;
+  padding:0 1.25rem 1.25rem;
+}

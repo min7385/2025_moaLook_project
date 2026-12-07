@@ -4,6 +4,10 @@ body{
   background:white;
 }
 
+#name.is-hidden{
+  visibility:hidden;
+}
+
 .container{
   display:block;
   max-width:680px;
@@ -45,6 +49,17 @@ h1{
         font-weight:bolder;
         text-align:center;
         cursor : pointer;
+        display:inline-block;
+        box-sizing:border-box;
+        padding-bottom:4px;
+        border-bottom:2px solid transparent;
+     }
+     &:nth-child(1) a,
+     &:nth-child(2) a{
+        width:4.5em;
+     }
+     &.active a{
+        border-bottom-color:#0f132a;
      }
    }
 }
@@ -58,38 +73,6 @@ form{
      margin:20px auto;
      display:block;
      position:relative;
-     &.first-input__block{
-        &::before{
-          content:"";
-          position:absolute;
-          top:-15px;
-          left:50px;
-          display:block;
-          width:0;
-          height:0;
-        background:transparent;
-          border-left:15px solid transparent;
-          border-right:15px solid transparent;
-          border-bottom:15px solid rgba(#0f132a,.1);
-          transition:.2s linear;
-        }
-     }
-     &.signup-input__block{
-      &::before{
-        content:"";
-        position:absolute;
-        top:-15px;
-        left:150px;
-        display:block;
-        width:0;
-        height:0;
-        background:transparent;
-        border-left:15px solid transparent;
-        border-right:15px solid transparent;
-        border-bottom:15px solid rgba(#0f132a,.1);
-        transition:.2s linear;
-        }
-     }
      input{
         display:block;
         width:90%;
@@ -97,8 +80,8 @@ form{
         height:50px;
         margin:0 auto;
         border-radius:8px;
-        border:none;
-        background: rgba(#0f132a,.1);
+        border:1px solid rgba(15, 19, 42, 0.35);
+        background:#fff;
         color : rgba(#0f132a,.3);
         padding:0 0 0 15px;
         font-size:14px;
@@ -106,13 +89,16 @@ form{
         &:focus,
         &:active{
           outline:none;
-          border:none;
+          border:1px solid #0f132a;
           color : rgba(#0f132a,1);
         }
        &.repeat__password{
          opacity : 0;
          display : none;
          transition:.2s linear;
+       }
+       &.is-hidden{
+         visibility:hidden;
        }
      }
   }
@@ -136,6 +122,13 @@ form{
       box-shadow:0 0 0 rgba(#e91e63,.0);
     }
   }
+}
+
+.form-floating{
+  margin-left:calc(5% - 8.5px);
+}
+.form-floating .form-check-input{
+  margin:0 0.35rem 0 0;
 }
 
 .separator{
@@ -172,7 +165,7 @@ form{
 .google__btn,
 .github__btn{
    display:block;
-   width:90%;
+   width:92.5%;
    max-width:680px;
    margin:20px auto;
    height:50px;

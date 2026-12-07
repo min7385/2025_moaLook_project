@@ -52,7 +52,7 @@
 	        , SYSDATE
 	        , 'N'
 	        , #{styleType}
-	        , #{closetImgPath}
+	        , #{closetImgPath, jdbcType=VARCHAR}
 	    )
 	</insert>
 	
