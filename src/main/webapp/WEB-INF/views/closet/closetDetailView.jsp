@@ -28,8 +28,8 @@
 
     	<jsp:include page="/WEB-INF/inc/top.jsp"></jsp:include>
 
-        <header class="bg-dark py-5">
-            <div class="container px-4 px-lg-5 my-5">
+        <header class="bg-dark page-header">
+            <div class="container px-4 px-lg-5">
                 <div class="text-center text-white">
                     <h1 class="display-4 fw-bolder">내 옷장</h1>
                     <p class="lead fw-normal text-white-50 mb-0">기록한 스타일을 보고 '그때 그 느낌'을 다시 만나보세요!</p>
@@ -131,7 +131,7 @@
                                     </div>
                                     <div class="d-flex gap-2">
                                         <button type="submit" class="btn btn-outline-dark">저장</button>
-                                        <button type="submit" class="btn btn-outline-danger" formaction="<c:url value='/closetDeleteDo'/>">삭제</button>
+                                        <button type="submit" id="closetDeleteBtn" class="btn btn-outline-danger" formaction="<c:url value='/closetDeleteDo'/>">삭제</button>
                                         <a class="btn btn-outline-dark" href="<c:url value='/closetView'/>">목록으로</a>
                                     </div>
                                 </form>
@@ -157,7 +157,6 @@
 
         <jsp:include page="/WEB-INF/inc/footer.jsp"></jsp:include>
 
-        <jsp:include page="/WEB-INF/inc/noticeModal.jsp"></jsp:include>
         <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
         <script src="js/scripts.js"></script>
         <style>

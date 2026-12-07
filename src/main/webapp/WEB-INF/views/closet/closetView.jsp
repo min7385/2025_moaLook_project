@@ -32,7 +32,7 @@
     	<jsp:include page="/WEB-INF/inc/top.jsp"></jsp:include>
     	
         <!-- Header-->
-        <header class="bg-dark closet-list-header">
+        <header class="bg-dark page-header">
             <div class="container px-4 px-lg-5">
                 <div class="text-center text-white">
                     <h1 class="display-4 fw-bolder">내 옷장</h1>
@@ -198,14 +198,6 @@
 	.closet-list-actions {
 	    margin-top: auto;
 	    padding-top: 3rem;
-	}
-	.closet-list-header {
-	    padding-top: 2rem;
-	    padding-bottom: 2rem;
-	}
-	.closet-list-header .container {
-	    margin-top: 2rem;
-	    margin-bottom: 2rem;
 	}
 	.closet-card {
 	    position: relative;

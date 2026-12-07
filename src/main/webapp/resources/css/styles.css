@@ -10842,3 +10842,11 @@ textarea.form-control-lg {
     justify-content: center;
   }
 }
+
+.page-header {
+  display: flow-root;
+}
+.page-header .container {
+  margin-top: 2rem;
+  margin-bottom: 2rem;
+}

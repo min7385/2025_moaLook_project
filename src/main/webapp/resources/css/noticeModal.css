@@ -52,6 +52,28 @@
   white-space:pre-line;
 }
 .notice-modal__footer{
+  display:flex;
+  justify-content:center;
+  gap:0.5rem;
   min-height:2.5rem;
   padding:0 1.25rem 1.25rem;
+}
+.notice-modal__choice{
+  min-width:5.5rem;
+  height:2.5rem;
+  border-radius:6px;
+  cursor:pointer;
+}
+.notice-modal__choice[hidden]{
+  display:none;
+}
+.notice-modal__no{
+  background:#fff;
+  border:1px solid #d0d0d0;
+  color:#222;
+}
+.notice-modal__yes{
+  border:none;
+  background:#1d4ed8;
+  color:#fff;
 }

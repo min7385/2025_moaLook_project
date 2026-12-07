@@ -9,7 +9,10 @@
 			<button type="button" class="notice-modal__x" data-notice-close aria-label="&#45803;&#44592;">&times;</button>
 		</div>
 		<p id="noticeModalBody" class="notice-modal__body"></p>
-		<div class="notice-modal__footer"></div>
+		<div class="notice-modal__footer">
+			<button type="button" id="noticeModalYes" class="notice-modal__choice notice-modal__yes" hidden>&#50696;</button>
+			<button type="button" id="noticeModalNo" class="notice-modal__choice notice-modal__no" data-notice-close hidden>&#50500;&#45768;&#50724;</button>
+		</div>
 	</div>
 </div>
 <script src="${pageContext.request.contextPath}/resources/js/noticeModal.js"></script>
