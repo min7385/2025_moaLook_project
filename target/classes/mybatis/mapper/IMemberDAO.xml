@@ -24,6 +24,41 @@
 		FROM
 			members
 		WHERE mem_id = #{memId}
-		AND mem_pw = #{memPw}
+	</select>
+
+	<!-- 로그인 시도 이력 -->
+	<insert id="insertLoginAttempt" parameterType="com.future.my.member.vo.LoginAttemptVO">
+		INSERT INTO login_attempt (
+			mem_id
+			, success_yn
+			, attempt_date
+		) VALUES (
+			#{memId}
+			, #{successYn}
+			, SYSDATE
+		)
+	</insert>
+
+	<!-- 로그인 실패 횟수 카운트 -->
+	<select id="countRecentFail" parameterType="string" resultType="int">
+		SELECT COUNT(*)
+		FROM login_attempt
+		WHERE mem_id = #{memId}
+		AND success_yn = 'N'
+		AND attempt_date > SYSDATE - (30 / 1440)
+		AND (
+				attempt_date > (
+					SELECT MAX(attempt_date)
+					FROM login_attempt
+					WHERE mem_id = #{memId}
+					AND success_yn = 'Y'
+				)
+				OR NOT EXISTS (
+					SELECT 1
+					FROM login_attempt
+					WHERE mem_id = #{memId}
+					AND success_yn = 'Y'
+				)
+			)
 	</select>
 </mapper>
