@@ -15,4 +15,22 @@
 		ORDER BY notice_no DESC
 	</select>
 
+	<insert id="writePatchNote" parameterType="com.future.my.notice.vo.NoticeVO">
+		INSERT INTO notice (
+			notice_type
+			, notice_title
+			, notice_content
+			, notice_version
+			, mem_id
+			, create_date
+		) VALUES (
+			'PATCH'
+			, #{noticeTitle}
+			, #{noticeContent, jdbcType=CLOB}
+			, #{noticeVersion, jdbcType=VARCHAR}
+			, #{memId}
+			, SYSDATE
+		)
+	</insert>
+
 </mapper>

@@ -23,6 +23,11 @@
 
 	<section class="py-5">
 		<div class="container px-4 px-lg-5">
+			<c:if test="${canWrite}">
+				<div class="text-end mb-3">
+					<a class="btn btn-dark" href="${pageContext.request.contextPath}/patchNoteWriteView">작성</a>
+				</div>
+			</c:if>
 			<c:if test="${empty patchNoteList}">
 				<p class="text-center text-muted mb-0">등록된 패치노트가 없습니다.</p>
 			</c:if>

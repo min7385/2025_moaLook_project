@@ -10,4 +10,5 @@ import com.future.my.notice.vo.NoticeVO;
 public interface INoticeDAO {
     
     public List<NoticeVO> getPatchNoteList();
+    public int writePatchNote(NoticeVO notice);
 }

@@ -18,4 +18,11 @@ public class NoticeService {
     public List<NoticeVO> getPatchNoteList() {
         return dao.getPatchNoteList();
     }
+
+    public void writePatchNote(NoticeVO notice) throws Exception {
+        int result = dao.writePatchNote(notice);
+        if (result == 0) {
+            throw new Exception();
+        }
+    }
 }
