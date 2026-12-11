@@ -59,7 +59,8 @@ public class NoticeController {
 		if (login == null || login.getMemId() == null) {
 			return false;
 		}
-		return "zzxx0147".equals(login.getMemId());
+		String writerId = System.getenv("PATCH_WRITER_ID");
+		return writerId != null && writerId.equals(login.getMemId());
 	}
 
 }
