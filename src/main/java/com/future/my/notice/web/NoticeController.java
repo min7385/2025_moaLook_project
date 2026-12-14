@@ -9,12 +9,14 @@ import javax.servlet.http.HttpSession;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import com.future.my.member.vo.MemberVO;
 import com.future.my.notice.service.NoticeService;
+import com.future.my.notice.vo.NoticeSearchVO;
 import com.future.my.notice.vo.NoticeVO;
 
 @Controller
@@ -24,8 +26,8 @@ public class NoticeController {
 	NoticeService noticeService;
 
 	@RequestMapping("/patchNoteView")
-	public String patchNoteView(HttpSession session, Model model) {
-		List<NoticeVO> patchNoteList = noticeService.getPatchNoteList();
+	public String patchNoteView(HttpSession session, Model model, @ModelAttribute("searchVO") NoticeSearchVO searchVO) {
+		List<NoticeVO> patchNoteList = noticeService.getPatchNoteList(searchVO);
 		model.addAttribute("patchNoteList", patchNoteList);
 		model.addAttribute("canWrite", isWriter(session));
 		return "notice/patchNoteView";

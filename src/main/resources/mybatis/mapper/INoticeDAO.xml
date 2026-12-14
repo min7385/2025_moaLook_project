@@ -2,7 +2,26 @@
 <!DOCTYPE mapper PUBLIC "//mybatis.org/DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="com.future.my.notice.dao.INoticeDAO">
 
-	<select id="getPatchNoteList" resultType="com.future.my.notice.vo.NoticeVO">
+	<sql id="prePage">
+		SELECT *
+		FROM (
+			SELECT a.*, rownum as rnum
+			FROM(
+	</sql>
+	<sql id="postPage">
+			)a
+				)b
+		WHERE rnum between #{firstRow} and #{lastRow}
+	</sql>
+
+	<select id="getTotalRowCount" parameterType="com.future.my.notice.vo.NoticeSearchVO" resultType="int">
+		SELECT COUNT(*)
+		FROM notice
+		WHERE notice_type = 'PATCH'
+	</select>
+
+	<select id="getPatchNoteList" parameterType="com.future.my.notice.vo.NoticeSearchVO" resultType="com.future.my.notice.vo.NoticeVO">
+		<include refid="prePage"></include>
 		SELECT
 			  notice_no
 			, notice_type
@@ -13,6 +32,7 @@
 		FROM notice
 		WHERE notice_type = 'PATCH'
 		ORDER BY notice_no DESC
+		<include refid="postPage"></include>
 	</select>
 
 	<insert id="writePatchNote" parameterType="com.future.my.notice.vo.NoticeVO">

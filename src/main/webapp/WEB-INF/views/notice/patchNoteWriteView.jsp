@@ -17,6 +17,7 @@
 		<div class="container px-4 px-lg-5">
 			<div class="text-center text-white">
 				<h1 class="display-4 fw-bolder">패치노트</h1>
+				<p class="lead fw-normal text-white-50 mb-0">업데이트와 개선 내용을 확인하세요!</p>
 			</div>
 		</div>
 	</header>
@@ -44,5 +45,8 @@
 			</div>
 		</div>
 	</section>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="${pageContext.request.contextPath}/js/scripts.js"></script>
 </body>
 </html>

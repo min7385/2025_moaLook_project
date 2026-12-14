@@ -33,7 +33,11 @@ public class ClosetController {
 	
 	@RequestMapping("/closetView")
 	// 기존 closetView 메서드를 페이징 및 검색 기능을 포함하도록 변경
-	public String closetView(Model model, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
+	public String closetView(Model model, HttpSession session, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
+		MemberVO login = requireLogin(session);
+		if (login != null) {
+			searchVO.setLoginMemId(login.getMemId());
+		}
 
 		List<ClosetVO> closetList = closetService.getClosetList(searchVO);
 		model.addAttribute("closetList", closetList);
@@ -84,6 +88,7 @@ public class ClosetController {
 		// 파일 업로드 처리 로직 종료
 		
 		closet.setSeasonList(toSeasonList(seasons));
+		closet.setPublicYn(normalizePublicYn(closet.getPublicYn()));
 		closetService.writeCloset(closet);
 		
 		return "redirect:/closetView";
@@ -97,6 +102,11 @@ public class ClosetController {
 		model.addAttribute("csrfToken", csrfToken);
 
 		ClosetVO closet = closetService.getCloset(closetNo);
+		MemberVO login = requireLogin(session);
+		if (!"Y".equals(closet.getPublicYn())
+				&& (login == null || !closet.getMemId().equals(login.getMemId()))) {
+			return "redirect:/closetView";
+		}
 		model.addAttribute("closet", closet);
 		
 		return "closet/closetDetailView";
@@ -117,6 +127,7 @@ public class ClosetController {
 
 		closet.setMemId(login.getMemId());
 		closet.setSeasonList(toSeasonList(seasons));
+		closet.setPublicYn(normalizePublicYn(closet.getPublicYn()));
 
 		// 2026.12.4 new 파일업로드
 		String storedFileName = saveUploadedImage(closetImg);
@@ -156,6 +167,10 @@ public class ClosetController {
 			list.add(seasons[i]);
 		}
 		return list;
+	}
+
+	private String normalizePublicYn(String publicYn) {
+		return "Y".equals(publicYn) ? "Y" : "N";
 	}
 
 	private MemberVO requireLogin(HttpSession session) {

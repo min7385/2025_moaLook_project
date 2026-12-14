@@ -129,6 +129,14 @@
                                             <label class="form-check-label" for="detailStyle5">스포티</label>
                                         </div>
                                     </div>
+                                    <div class="mb-3">
+                                        <label class="form-label d-block">공개 설정</label>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" name="publicYn" id="detailPublicYn" value="Y" <c:if test="${closet.publicYn == 'Y'}">checked</c:if>>
+                                            <label class="form-check-label" for="detailPublicYn">공개</label>
+                                        </div>
+                                        <div class="form-text">체크 해제 시 본인만 볼 수 있습니다.</div>
+                                    </div>
                                     <div class="d-flex gap-2">
                                         <button type="submit" class="btn btn-outline-dark">저장</button>
                                         <button type="submit" id="closetDeleteBtn" class="btn btn-outline-danger" formaction="<c:url value='/closetDeleteDo'/>">삭제</button>
@@ -146,6 +154,7 @@
                                     <c:forEach var="s" items="${closet.seasonList}" varStatus="st">${s}<c:if test="${!st.last}">, </c:if></c:forEach>
                                 </p>
                                 <p class="mb-3"><span class="badge bg-secondary">${closet.styleTypeName}</span></p>
+                                <p class="mb-3 text-muted"><c:choose><c:when test="${closet.publicYn == 'Y'}">공개</c:when><c:otherwise>비공개</c:otherwise></c:choose></p>
                                 <a class="btn btn-outline-dark" href="<c:url value='/closetView'/>">목록으로</a>
                             </c:otherwise>
                         </c:choose>

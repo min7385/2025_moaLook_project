@@ -24,6 +24,7 @@
 		    , TO_CHAR(a.create_date, 'yyyy-MM-dd') AS create_date
 		    , a.style_type
 		    , a.closet_img_path
+		    , a.public_yn
 		FROM 
 		    closet a, members b
 		WHERE a.mem_id = b.mem_id
@@ -42,7 +43,7 @@
 			, closet_content
 	        , mem_id
 	        , create_date
-	        , use_yn
+	        , public_yn
 	        , style_type
 	        , closet_img_path
 	    ) VALUES (
@@ -50,7 +51,7 @@
 			, #{closetContent}
 	        , #{memId}
 	        , SYSDATE
-	        , 'N'
+	        , #{publicYn}
 	        , #{styleType}
 	        , #{closetImgPath, jdbcType=VARCHAR}
 	    )
@@ -67,6 +68,7 @@
 		    , TO_CHAR(a.create_date, 'yyyy-MM-dd') AS create_date
 		    , a.style_type
 		    , a.closet_img_path
+		    , a.public_yn
 	    FROM closet a, members b
 	    WHERE a.mem_id = b.mem_id
 	        AND a.closet_no = #{closetNo}
@@ -78,6 +80,7 @@
 		SET closet_title = #{closetTitle}
 		, closet_content = #{closetContent}
 		, style_type = #{styleType}
+		, public_yn = #{publicYn}
 		<if test="closetImgPath != null and closetImgPath != ''">
 		, closet_img_path = #{closetImgPath}
 		</if>
@@ -100,6 +103,14 @@
 		<include refid="closetSearch"></include>
 	</select>
 	<sql id="closetSearch">
+		<choose>
+			<when test="@org.apache.commons.lang3.StringUtils@isNotBlank(loginMemId)">
+				AND (a.public_yn = 'Y' OR a.mem_id = #{loginMemId})
+			</when>
+			<otherwise>
+				AND a.public_yn = 'Y'
+			</otherwise>
+		</choose>
 		<if test="@org.apache.commons.lang3.StringUtils@isNotBlank(searchWord)">
 			<choose>
 				<when test='searchType=="T"'>

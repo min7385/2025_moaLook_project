@@ -62,7 +62,8 @@
 			</div>
 			<!-- password remember checkbox -->
 			<div class="form-floating mb-3">
-				<input class="form-check-input" id="remember" name="remember" type="checkbox"${cookie.rememberId.value == null? "" : "checked"} />아이디 기억하기
+				<input class="form-check-input" id="remember" name="remember" type="checkbox"${cookie.rememberId.value == null? "" : "checked"} />
+				<label for="remember">아이디 기억하기</label>
 			</div>
 			<!-- sign in button -->
 			<div class="input__block">

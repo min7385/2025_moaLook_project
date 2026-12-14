@@ -6,6 +6,7 @@ body{
 
 #name.is-hidden{
   visibility:hidden;
+  pointer-events:none;
 }
 
 .container{
@@ -126,9 +127,14 @@ form{
 
 .form-floating{
   margin-left:calc(5% - 8.5px);
+  position:relative;
+  z-index:1;
 }
 .form-floating .form-check-input{
   margin:0 0.35rem 0 0;
+}
+.form-floating label{
+  cursor:pointer;
 }
 
 .separator{

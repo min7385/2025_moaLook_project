@@ -15,6 +15,7 @@ public class ClosetVO {
 	private Integer styleType;
 	private List<String> seasonList;
 	private String closetImgPath;
+	private String publicYn;
 	
 	public String getClosetImgPath() {
 		return closetImgPath;
@@ -76,6 +77,12 @@ public class ClosetVO {
 	public void setSeasonList(List<String> seasonList) {
 		this.seasonList = seasonList;
 	}
+	public String getPublicYn() {
+		return publicYn;
+	}
+	public void setPublicYn(String publicYn) {
+		this.publicYn = publicYn;
+	}
 	
 	// 메서드 추가: input 태그의 value를 텍스트로 변환 
     public String getStyleTypeName() {
@@ -89,7 +96,8 @@ public class ClosetVO {
 	public String toString() {
 		return "ClosetVO [closetNo=" + closetNo + ", closetTitle=" + closetTitle + ", closetContent=" + closetContent
 				+ ", memId=" + memId + ", memName=" + memName + ", createDate=" + createDate + ", updateDate="
-				+ updateDate + ", styleType=" + styleType + ", closetImgPath=" + closetImgPath +  ", seasonList=" + seasonList + "]";
+				+ updateDate + ", styleType=" + styleType + ", closetImgPath=" + closetImgPath
+				+ ", seasonList=" + seasonList + ", publicYn=" + publicYn + "]";
 	}
 
 }

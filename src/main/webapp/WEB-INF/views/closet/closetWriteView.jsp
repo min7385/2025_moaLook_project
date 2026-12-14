@@ -140,6 +140,15 @@
                                     </div>
                                 </div>
                             </div>
+
+                            <div class="mb-3">
+                                <label class="form-label d-block">공개 설정</label>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="publicYn" id="writePublicYn" value="Y" checked>
+                                    <label class="form-check-label" for="writePublicYn">공개</label>
+                                </div>
+                                <div class="form-text">체크 해제 시 본인만 볼 수 있습니다.</div>
+                            </div>
                             
                             <div class="d-grid gap-2 d-md-flex justify-content-md-end mt-4">
                                 <button class="btn btn-primary btn-xl" type="submit">등록</button>

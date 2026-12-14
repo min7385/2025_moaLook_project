@@ -5,6 +5,7 @@ import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import com.future.my.notice.vo.NoticeSearchVO;
 import com.future.my.notice.vo.NoticeVO;
 import com.future.my.notice.dao.INoticeDAO;
 
@@ -15,8 +16,11 @@ public class NoticeService {
     INoticeDAO dao;
 
     // 패치노트 목록
-    public List<NoticeVO> getPatchNoteList() {
-        return dao.getPatchNoteList();
+    public List<NoticeVO> getPatchNoteList(NoticeSearchVO searchVO) {
+        int totalRowCount = dao.getTotalRowCount(searchVO);
+        searchVO.setTotalRowCount(totalRowCount);
+        searchVO.pageSetting();
+        return dao.getPatchNoteList(searchVO);
     }
 
     public void writePatchNote(NoticeVO notice) throws Exception {

@@ -9,6 +9,7 @@ public class ClosetSearchVO extends PagingVO {
 	private String searchCategory;
 	private List<String> season;
 	private List<Integer> styleType;
+	private String loginMemId;
 	
 	public String getSearchWord() {
 		return searchWord;
@@ -41,12 +42,19 @@ public class ClosetSearchVO extends PagingVO {
 	public void setStyleType(List<Integer> styleType) {
 		this.styleType = styleType;
 	}
+	public String getLoginMemId() {
+		return loginMemId;
+	}
+	public void setLoginMemId(String loginMemId) {
+		this.loginMemId = loginMemId;
+	}
 	
 	@Override
 	public String toString() {
 		return "ClosetSearchVO [" + "super=" + super.toString() + ","
 				+ " + searchWord=" + searchWord + ", searchType=" + searchType
-				+ ", searchCategory=" + searchCategory + ", season=" + season + ", styleType=" + styleType + "]";
+				+ ", searchCategory=" + searchCategory + ", season=" + season
+				+ ", styleType=" + styleType + ", loginMemId=" + loginMemId + "]";
 	}
 	
 }
