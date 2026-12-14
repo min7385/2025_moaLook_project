@@ -33,4 +33,36 @@
 		)
 	</insert>
 
+	<select id="getPatchNote" parameterType="int" resultType="com.future.my.notice.vo.NoticeVO">
+		SELECT
+			  notice_no
+			, notice_type
+			, notice_title
+			, notice_content
+			, notice_version
+			, mem_id
+			, TO_CHAR(create_date, 'yyyy-MM-dd') AS create_date
+		FROM notice
+		WHERE notice_no = #{noticeNo}
+		AND notice_type = 'PATCH'
+	</select>
+
+	<update id="updatePatchNote" parameterType="com.future.my.notice.vo.NoticeVO">
+		UPDATE notice
+		SET notice_title = #{noticeTitle}
+			, notice_content = #{noticeContent, jdbcType=CLOB}
+			, notice_version = #{noticeVersion, jdbcType=VARCHAR}
+			, update_id = #{updateId}
+			, update_date = SYSDATE
+			, update_ip = #{updateIp, jdbcType=VARCHAR}
+		WHERE notice_no = #{noticeNo}
+		AND notice_type = 'PATCH'
+	</update>
+
+	<delete id="deletePatchNote" parameterType="int">
+		DELETE FROM notice
+		WHERE notice_no = #{noticeNo}
+		AND notice_type = 'PATCH'
+	</delete>
+
 </mapper>

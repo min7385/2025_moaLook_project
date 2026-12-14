@@ -11,4 +11,7 @@ public interface INoticeDAO {
     
     public List<NoticeVO> getPatchNoteList();
     public int writePatchNote(NoticeVO notice);
+    public NoticeVO getPatchNote(int noticeNo);
+    public int updatePatchNote(NoticeVO notice);
+    public int deletePatchNote(int noticeNo);
 }

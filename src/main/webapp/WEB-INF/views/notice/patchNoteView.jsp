@@ -34,7 +34,11 @@
 			<c:forEach items="${patchNoteList}" var="note">
 				<div class="border-bottom py-3">
 					<div class="d-flex justify-content-between gap-3">
-						<h2 class="h5 mb-1"><c:out value="${note.noticeTitle}"/></h2>
+						<h2 class="h5 mb-1">
+							<a href="${pageContext.request.contextPath}/patchNoteDetailView?noticeNo=${note.noticeNo}" class="text-decoration-none text-dark">
+								<c:out value="${note.noticeTitle}"/>
+							</a>
+						</h2>
 						<span class="text-muted"><c:out value="${note.createDate}"/></span>
 					</div>
 					<c:if test="${not empty note.noticeVersion}">

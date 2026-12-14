@@ -42,8 +42,11 @@ document.addEventListener("DOMContentLoaded", function(){
 		});
 	}
 
-	var deleteBtn = document.getElementById("closetDeleteBtn");
-	if(deleteBtn && yesBtn){
+	function bindDeleteConfirm(buttonId, message){
+		var deleteBtn = document.getElementById(buttonId);
+		if(!deleteBtn || !yesBtn){
+			return;
+		}
 		deleteBtn.addEventListener("click", function(e){
 			if(deleteBtn.getAttribute("data-confirmed") === "Y"){
 				deleteBtn.removeAttribute("data-confirmed");
@@ -51,15 +54,18 @@ document.addEventListener("DOMContentLoaded", function(){
 			}
 			e.preventDefault();
 			title.textContent = "\uC548\uB0B4";
-			body.textContent = "\uD574\uB2F9 \uC2A4\uD0C0\uC77C\uC744 \uC0AD\uC81C\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?";
+			body.textContent = message;
 			noBtn.hidden = false;
 			yesBtn.hidden = false;
 			modal.hidden = false;
-		});
-		yesBtn.addEventListener("click", function(){
-			deleteBtn.setAttribute("data-confirmed", "Y");
-			closeModal();
-			deleteBtn.click();
+			yesBtn.onclick = function(){
+				deleteBtn.setAttribute("data-confirmed", "Y");
+				closeModal();
+				deleteBtn.click();
+			};
 		});
 	}
+
+	bindDeleteConfirm("closetDeleteBtn", "\uD574\uB2F9 \uC2A4\uD0C0\uC77C\uC744 \uC0AD\uC81C\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?");
+	bindDeleteConfirm("patchNoteDeleteBtn", "\uD574\uB2F9 \uD328\uCE58\uB178\uD2B8\uB97C \uC0AD\uC81C\uD558\uC2DC\uACA0\uC2B5\uB2C8\uAE4C?");
 });

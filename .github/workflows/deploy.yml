@@ -12,9 +12,15 @@ jobs:
       - name: Deploy app
         env:
           SSH_KEY: ${{ secrets.SSH_KEY }}
+          PATCH_WRITER_ID: ${{ secrets.PATCH_WRITER_ID }}
         run: |
           mkdir -p ~/.ssh
           printf '%s\n' "$SSH_KEY" > ~/.ssh/moalook
           chmod 600 ~/.ssh/moalook
           ssh-keyscan -H 52.79.76.71 >> ~/.ssh/known_hosts
-          ssh -i ~/.ssh/moalook ubuntu@52.79.76.71 'cd ~/2025_moaLook_project && git pull && sudo docker compose up --build -d app'
+          REMOTE_CMD="cd ~/2025_moaLook_project && git pull"
+          if [ -n "$PATCH_WRITER_ID" ]; then
+            REMOTE_CMD="$REMOTE_CMD && WRITER_ID='$PATCH_WRITER_ID' && if grep -q '^PATCH_WRITER_ID=' .env; then sed -i \"s/^PATCH_WRITER_ID=.*/PATCH_WRITER_ID=\${WRITER_ID}/\" .env; else printf '\\nPATCH_WRITER_ID=%s\\n' \"\$WRITER_ID\" >> .env; fi"
+          fi
+          REMOTE_CMD="$REMOTE_CMD && sudo docker compose up --build -d app"
+          ssh -i ~/.ssh/moalook ubuntu@52.79.76.71 "$REMOTE_CMD"

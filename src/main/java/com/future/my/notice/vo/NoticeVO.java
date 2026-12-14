@@ -9,6 +9,8 @@ public class NoticeVO {
 	private String noticeVersion;
 	private String memId;
 	private String createDate;
+	private String updateId;
+	private String updateIp;
 
 	public NoticeVO() {
 	}
@@ -54,6 +56,18 @@ public class NoticeVO {
 	}
 	public void setCreateDate(String createDate) {
 		this.createDate = createDate;
+	}
+	public String getUpdateId() {
+		return updateId;
+	}
+	public void setUpdateId(String updateId) {
+		this.updateId = updateId;
+	}
+	public String getUpdateIp() {
+		return updateIp;
+	}
+	public void setUpdateIp(String updateIp) {
+		this.updateIp = updateIp;
 	}
 
 	@Override

@@ -25,4 +25,26 @@ public class NoticeService {
             throw new Exception();
         }
     }
+
+    public NoticeVO getPatchNote(int noticeNo) throws Exception {
+        NoticeVO result = dao.getPatchNote(noticeNo);
+        if (result == null) {
+            throw new Exception();
+        }
+        return result;
+    }
+
+    public void updatePatchNote(NoticeVO notice) throws Exception {
+        int result = dao.updatePatchNote(notice);
+        if (result == 0) {
+            throw new Exception();
+        }
+    }
+
+    public void deletePatchNote(int noticeNo) throws Exception {
+        int result = dao.deletePatchNote(noticeNo);
+        if (result == 0) {
+            throw new Exception();
+        }
+    }
 }
