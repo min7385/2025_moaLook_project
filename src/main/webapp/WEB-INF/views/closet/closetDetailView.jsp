@@ -146,6 +146,7 @@
                             </c:when>
                             <c:otherwise>
                                 <h2 class="fw-bolder mb-3"><c:out value="${closet.closetTitle}"/></h2>
+                                <p class="text-muted mb-3"><c:out value="${closet.memName}"/> · <c:out value="${closet.createDate}"/></p>
                                 <div class="mb-4">
                                     <div class="form-label d-block text-muted">내용</div>
                                     <p class="mb-0" style="white-space: pre-wrap;"><c:out value="${closet.closetContent}"/></p>
@@ -154,8 +155,14 @@
                                     <c:forEach var="s" items="${closet.seasonList}" varStatus="st">${s}<c:if test="${!st.last}">, </c:if></c:forEach>
                                 </p>
                                 <p class="mb-3"><span class="badge bg-secondary">${closet.styleTypeName}</span></p>
-                                <p class="mb-3 text-muted"><c:choose><c:when test="${closet.publicYn == 'Y'}">공개</c:when><c:otherwise>비공개</c:otherwise></c:choose></p>
-                                <a class="btn btn-outline-dark" href="<c:url value='/closetView'/>">목록으로</a>
+                                <c:choose>
+                                    <c:when test="${fromExplore}">
+                                        <a class="btn btn-outline-dark" href="<c:url value='/exploreView'/>">목록으로</a>
+                                    </c:when>
+                                    <c:otherwise>
+                                        <a class="btn btn-outline-dark" href="<c:url value='/closetView'/>">목록으로</a>
+                                    </c:otherwise>
+                                </c:choose>
                             </c:otherwise>
                         </c:choose>
                         <!-- <p class="text-muted mb-4">${closet.memName} · ${closet.createDate}</p> -->      

@@ -176,6 +176,7 @@
         <script src="js/scripts.js"></script>
         <script>
         	const contextPath = "${pageContext.request.contextPath}";
+        	const closetListPath = "/closetView";
         </script>
         <script src="${pageContext.request.contextPath}/resources/js/closetView.js"></script>
     </body>

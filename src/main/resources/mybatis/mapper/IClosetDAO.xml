@@ -104,6 +104,9 @@
 	</select>
 	<sql id="closetSearch">
 		<choose>
+			<when test="publicOnly">
+				AND a.public_yn = 'Y'
+			</when>
 			<when test="@org.apache.commons.lang3.StringUtils@isNotBlank(loginMemId)">
 				AND (a.public_yn = 'Y' OR a.mem_id = #{loginMemId})
 			</when>

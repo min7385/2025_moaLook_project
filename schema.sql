@@ -15,7 +15,7 @@ CREATE TABLE moalook.closet (
     closet_title    VARCHAR2(200) NOT NULL,
     mem_id          VARCHAR2(50)  NOT NULL,
     create_date     DATE          NOT NULL,
-    public_yn       CHAR(1)       DEFAULT 'Y' NOT NULL,
+    public_yn       CHAR(1)       DEFAULT 'N' NOT NULL,
     style_type      NUMBER,
     closet_img_path VARCHAR2(500),
     closet_content  VARCHAR2(2000),

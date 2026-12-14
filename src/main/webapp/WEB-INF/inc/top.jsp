@@ -27,7 +27,7 @@
                             </ul>
                         </li>
                         <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath }/closetView">내 옷장</a></li>
-                        <li class="nav-item"><a class="nav-link" href="#" data-ready-soon>둘러보기</a></li>
+                        <li class="nav-item"><a class="nav-link" href="${pageContext.request.contextPath}/exploreView">둘러보기</a></li>
                         <li class="nav-item"><a class="nav-link" href="#" data-ready-soon>찜목록</a></li>
                         <!-- <li class="nav-item dropdown">
                             <a class="nav-link dropdown-toggle" id="navbarDropdown" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">Shop</a>

@@ -1,6 +1,7 @@
 // 2026.12.4 선택한 칩만 주소에 넣고 다시 조회
 (function () {
 	var params = new URLSearchParams(location.search);
+	var listPath = (typeof closetListPath !== 'undefined' && closetListPath) ? closetListPath : '/closetView';
 	function paint(group) {
 		var values = params.getAll(group);
 		var links = document.querySelectorAll('[data-group="' + group + '"]');
@@ -24,7 +25,7 @@
 					}
 					if (!exists) next.append(name, picked);
 				}
-				location.href = contextPath + '/closetView?' + next.toString();
+				location.href = contextPath + listPath + '?' + next.toString();
 				return false;
 			};
 		}

@@ -18,7 +18,12 @@ public class LoginInterceptor extends HandlerInterceptorAdapter {
 		if (contextPath != null && contextPath.length() > 0 && path.startsWith(contextPath)) {
 			path = path.substring(contextPath.length());
 		}
-		if (!path.startsWith("/closet")) {
+		// 내 옷장 목록·작성·수정·삭제만 로그인 필수 (공개 상세·이미지·둘러보기는 허용)
+		boolean needLogin = "/closetView".equals(path)
+				|| path.startsWith("/closetWrite")
+				|| path.startsWith("/closetUpdate")
+				|| path.startsWith("/closetDelete");
+		if (!needLogin) {
 			return true;
 		}
 

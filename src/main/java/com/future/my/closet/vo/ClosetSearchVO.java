@@ -10,6 +10,8 @@ public class ClosetSearchVO extends PagingVO {
 	private List<String> season;
 	private List<Integer> styleType;
 	private String loginMemId;
+	/** true면 공개 글만 (둘러보기) */
+	private boolean publicOnly;
 	
 	public String getSearchWord() {
 		return searchWord;
@@ -48,13 +50,20 @@ public class ClosetSearchVO extends PagingVO {
 	public void setLoginMemId(String loginMemId) {
 		this.loginMemId = loginMemId;
 	}
+	public boolean isPublicOnly() {
+		return publicOnly;
+	}
+	public void setPublicOnly(boolean publicOnly) {
+		this.publicOnly = publicOnly;
+	}
 	
 	@Override
 	public String toString() {
 		return "ClosetSearchVO [" + "super=" + super.toString() + ","
 				+ " + searchWord=" + searchWord + ", searchType=" + searchType
 				+ ", searchCategory=" + searchCategory + ", season=" + season
-				+ ", styleType=" + styleType + ", loginMemId=" + loginMemId + "]";
+				+ ", styleType=" + styleType + ", loginMemId=" + loginMemId
+				+ ", publicOnly=" + publicOnly + "]";
 	}
 	
 }

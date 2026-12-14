@@ -35,6 +35,7 @@ public class ClosetController {
 	// 기존 closetView 메서드를 페이징 및 검색 기능을 포함하도록 변경
 	public String closetView(Model model, HttpSession session, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
 		MemberVO login = requireLogin(session);
+		searchVO.setPublicOnly(false);
 		if (login != null) {
 			searchVO.setLoginMemId(login.getMemId());
 		}
@@ -59,6 +60,15 @@ public class ClosetController {
 //		System.out.println("-------------------------");
 		
 		return "closet/closetView";
+	}
+
+	@RequestMapping("/exploreView")
+	public String exploreView(Model model, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
+		searchVO.setPublicOnly(true);
+		searchVO.setLoginMemId(null);
+		List<ClosetVO> closetList = closetService.getClosetList(searchVO);
+		model.addAttribute("closetList", closetList);
+		return "closet/exploreView";
 	}
 	
 	@RequestMapping("/closetWriteView")
@@ -95,7 +105,8 @@ public class ClosetController {
 	}
 	
 	@RequestMapping("/closetDetailView")
-	public String closetDetailView(int closetNo, HttpSession session, Model model) throws Exception{
+	public String closetDetailView(int closetNo, HttpSession session, Model model,
+			@RequestParam(value = "from", required = false) String from) throws Exception{
 		// 2026.12.4 이 화면에서 연 수정·삭제만 통과시키는 값
 		String csrfToken = UUID.randomUUID().toString();
 		session.setAttribute("csrfToken", csrfToken);
@@ -105,9 +116,13 @@ public class ClosetController {
 		MemberVO login = requireLogin(session);
 		if (!"Y".equals(closet.getPublicYn())
 				&& (login == null || !closet.getMemId().equals(login.getMemId()))) {
+			if ("explore".equals(from)) {
+				return "redirect:/exploreView";
+			}
 			return "redirect:/closetView";
 		}
 		model.addAttribute("closet", closet);
+		model.addAttribute("fromExplore", "explore".equals(from));
 		
 		return "closet/closetDetailView";
 	}
