@@ -12,6 +12,10 @@ public class ClosetSearchVO extends PagingVO {
 	private String loginMemId;
 	/** true면 공개 글만 (둘러보기) */
 	private boolean publicOnly;
+	/** "Y"면 내가 좋아요한 글만 */
+	private String likedOnly;
+	/** latest | oldest | like */
+	private String sortType;
 	
 	public String getSearchWord() {
 		return searchWord;
@@ -56,6 +60,18 @@ public class ClosetSearchVO extends PagingVO {
 	public void setPublicOnly(boolean publicOnly) {
 		this.publicOnly = publicOnly;
 	}
+	public String getLikedOnly() {
+		return likedOnly;
+	}
+	public void setLikedOnly(String likedOnly) {
+		this.likedOnly = likedOnly;
+	}
+	public String getSortType() {
+		return sortType;
+	}
+	public void setSortType(String sortType) {
+		this.sortType = sortType;
+	}
 	
 	@Override
 	public String toString() {
@@ -63,7 +79,8 @@ public class ClosetSearchVO extends PagingVO {
 				+ " + searchWord=" + searchWord + ", searchType=" + searchType
 				+ ", searchCategory=" + searchCategory + ", season=" + season
 				+ ", styleType=" + styleType + ", loginMemId=" + loginMemId
-				+ ", publicOnly=" + publicOnly + "]";
+				+ ", publicOnly=" + publicOnly + ", likedOnly=" + likedOnly
+				+ ", sortType=" + sortType + "]";
 	}
 	
 }

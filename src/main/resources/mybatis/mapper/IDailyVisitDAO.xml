@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "//mybatis.org/DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.future.my.visit.dao.IDailyVisitDAO">
+
+	<!-- 같은 날 같은 mem_id는 1번만 기록 -->
+	<update id="recordVisit">
+		MERGE INTO daily_visit_member t
+		USING (
+			SELECT TRUNC(SYSDATE) AS visit_date, #{memId} AS mem_id FROM dual
+		) s
+		ON (t.visit_date = s.visit_date AND t.mem_id = s.mem_id)
+		WHEN NOT MATCHED THEN
+			INSERT (visit_date, mem_id, create_date)
+			VALUES (s.visit_date, s.mem_id, SYSDATE)
+	</update>
+
+	<select id="getTodayCount" resultType="int">
+		SELECT COUNT(*)
+		FROM daily_visit_member
+		WHERE visit_date = TRUNC(SYSDATE)
+	</select>
+</mapper>

@@ -16,6 +16,7 @@ import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -63,12 +64,41 @@ public class ClosetController {
 	}
 
 	@RequestMapping("/exploreView")
-	public String exploreView(Model model, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
+	public String exploreView(Model model, HttpSession session, @ModelAttribute("searchVO") ClosetSearchVO searchVO) {
 		searchVO.setPublicOnly(true);
-		searchVO.setLoginMemId(null);
+		if (!"like".equals(searchVO.getSortType()) && !"oldest".equals(searchVO.getSortType())) {
+			searchVO.setSortType("latest");
+		}
+		MemberVO login = requireLogin(session);
+		if (login != null) {
+			searchVO.setLoginMemId(login.getMemId());
+		} else {
+			searchVO.setLoginMemId(null);
+			if ("Y".equals(searchVO.getLikedOnly())) {
+				return "redirect:/registView";
+			}
+			searchVO.setLikedOnly(null);
+		}
 		List<ClosetVO> closetList = closetService.getClosetList(searchVO);
 		model.addAttribute("closetList", closetList);
+		model.addAttribute("loggedIn", login != null);
 		return "closet/exploreView";
+	}
+
+	@RequestMapping("/closetLikeDo")
+	@ResponseBody
+	public String closetLikeDo(@RequestParam("closetNo") int closetNo, HttpSession session) {
+		MemberVO login = requireLogin(session);
+		if (login == null) {
+			return "login";
+		}
+		try {
+			boolean liked = closetService.toggleClosetLike(closetNo, login.getMemId());
+			int likeCnt = closetService.getLikeCount(closetNo);
+			return (liked ? "Y" : "N") + ":" + likeCnt;
+		} catch (Exception e) {
+			return "error";
+		}
 	}
 	
 	@RequestMapping("/closetWriteView")

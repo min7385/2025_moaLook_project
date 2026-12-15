@@ -84,5 +84,29 @@ public class ClosetService {
 			dao.insertClosetSeason(closet.getClosetNo(), closet.getSeasonList().get(i));
 		}
 	}
+
+	/** @return 토글 후 좋아요 여부 (true=좋아요) */
+	public boolean toggleClosetLike(int closetNo, String memId) throws Exception {
+		ClosetVO closet = dao.getCloset(closetNo);
+		if (closet == null) {
+			throw new Exception();
+		}
+		if (memId.equals(closet.getMemId())) {
+			throw new Exception("own");
+		}
+		if (!"Y".equals(closet.getPublicYn())) {
+			throw new Exception("private");
+		}
+		if (dao.countClosetLike(closetNo, memId) > 0) {
+			dao.deleteClosetLike(closetNo, memId);
+			return false;
+		}
+		dao.insertClosetLike(closetNo, memId);
+		return true;
+	}
+
+	public int getLikeCount(int closetNo) {
+		return dao.countClosetLikeTotal(closetNo);
+	}
 	
 }

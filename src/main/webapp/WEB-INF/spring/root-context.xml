@@ -28,5 +28,6 @@
 	<mybatis-spring:scan base-package="com.future.my.member.dao" annotation="org.apache.ibatis.annotations.Mapper"/>
 	<mybatis-spring:scan base-package="com.future.my.closet.dao" annotation="org.apache.ibatis.annotations.Mapper"/>
 	<mybatis-spring:scan base-package="com.future.my.notice.dao" annotation="org.apache.ibatis.annotations.Mapper"/>
+	<mybatis-spring:scan base-package="com.future.my.visit.dao" annotation="org.apache.ibatis.annotations.Mapper"/>
 	
 </beans>

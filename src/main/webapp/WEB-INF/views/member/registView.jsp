@@ -90,6 +90,7 @@
 	<!-- JS 파일 -->
 	<script src="${pageContext.request.contextPath}/resources/js/registView.js"></script>
 	<jsp:include page="/WEB-INF/inc/noticeModal.jsp"></jsp:include>
+	<jsp:include page="/WEB-INF/inc/visitCounter.jsp"></jsp:include>
 	
 </body>
 </html>

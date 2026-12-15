@@ -29,6 +29,22 @@ CREATE TABLE moalook.closet (
 
 COMMENT ON COLUMN moalook.closet.public_yn IS '공개여부(Y:공개, N:비공개)';
 
+CREATE TABLE moalook.closet_like (
+    closet_no   NUMBER       NOT NULL,
+    mem_id      VARCHAR2(50) NOT NULL,
+    create_date DATE         DEFAULT SYSDATE NOT NULL,
+    create_id   VARCHAR2(50),
+    create_ip   VARCHAR2(45),
+    update_id   VARCHAR2(50),
+    update_date DATE,
+    update_ip   VARCHAR2(45),
+    CONSTRAINT pk_closet_like PRIMARY KEY (closet_no, mem_id),
+    CONSTRAINT fk_closet_like_closet FOREIGN KEY (closet_no) REFERENCES moalook.closet (closet_no) ON DELETE CASCADE,
+    CONSTRAINT fk_closet_like_member FOREIGN KEY (mem_id) REFERENCES moalook.members (mem_id)
+);
+
+COMMENT ON TABLE moalook.closet_like IS '옷장 좋아요(찜)';
+
 CREATE TABLE moalook.closet_season (
     closet_no   NUMBER       NOT NULL,
     season      VARCHAR2(10) NOT NULL,
@@ -70,3 +86,14 @@ CREATE TABLE moalook.login_attempt (
     update_date DATE,
     update_ip   VARCHAR2(45)
 );
+
+CREATE TABLE moalook.daily_visit_member (
+    visit_date  DATE         NOT NULL,
+    mem_id      VARCHAR2(50) NOT NULL,
+    create_date DATE         DEFAULT SYSDATE NOT NULL,
+    CONSTRAINT pk_daily_visit_member PRIMARY KEY (visit_date, mem_id),
+    CONSTRAINT fk_daily_visit_member FOREIGN KEY (mem_id) REFERENCES moalook.members (mem_id)
+);
+
+COMMENT ON TABLE moalook.daily_visit_member IS '일일 방문자(로그인한 mem_id, 하루 1회)';
+

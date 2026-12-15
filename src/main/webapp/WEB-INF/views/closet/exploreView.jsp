@@ -45,17 +45,64 @@
 					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="season" data-value="가을">가을</a>
 					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="season" data-value="겨울">겨울</a>
 				</div>
+				<div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+					<div class="d-flex flex-wrap gap-2 flex-grow-1">
+						<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType">전체</a>
+						<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="1">캐주얼/비즈니스 캐주얼</a>
+						<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="2">댄디/미니멀</a>
+						<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="3">클래식</a>
+						<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="4">스트릿/빈티지</a>
+						<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="5">스포티</a>
+					</div>
+					<select id="exploreSortType" class="form-select form-select-sm explore-sort-select" aria-label="정렬">
+						<option value="latest" <c:if test="${searchVO.sortType == 'latest' || empty searchVO.sortType}">selected</c:if>>최신순</option>
+						<option value="oldest" <c:if test="${searchVO.sortType == 'oldest'}">selected</c:if>>오래된순</option>
+						<option value="like" <c:if test="${searchVO.sortType == 'like'}">selected</c:if>>좋아요 많은 순</option>
+					</select>
+				</div>
 				<div class="d-flex flex-wrap gap-2 mb-4">
-					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType">전체</a>
-					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="1">캐주얼/비즈니스 캐주얼</a>
-					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="2">댄디/미니멀</a>
-					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="3">클래식</a>
-					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="4">스트릿/빈티지</a>
-					<a class="btn btn-sm rounded-pill btn-outline-dark" href="#" data-group="styleType" data-value="5">스포티</a>
+					<c:choose>
+						<c:when test="${searchVO.likedOnly == 'Y'}">
+							<a class="btn btn-sm rounded-pill btn-dark" id="likedOnlyChip"
+							   href="<c:url value='/exploreView'>
+									<c:param name='curPage' value='1'/>
+									<c:param name='rowSizePerPage' value='${searchVO.rowSizePerPage}'/>
+									<c:param name='sortType' value='${searchVO.sortType}'/>
+									<c:forEach var='s' items='${searchVO.season}'><c:param name='season' value='${s}'/></c:forEach>
+									<c:forEach var='st' items='${searchVO.styleType}'><c:param name='styleType' value='${st}'/></c:forEach>
+								</c:url>">
+								<i class="bi bi-heart-fill"></i> 좋아요만
+							</a>
+						</c:when>
+						<c:when test="${loggedIn}">
+							<a class="btn btn-sm rounded-pill btn-outline-dark" id="likedOnlyChip"
+							   href="<c:url value='/exploreView'>
+									<c:param name='curPage' value='1'/>
+									<c:param name='rowSizePerPage' value='${searchVO.rowSizePerPage}'/>
+									<c:param name='sortType' value='${searchVO.sortType}'/>
+									<c:param name='likedOnly' value='Y'/>
+									<c:forEach var='s' items='${searchVO.season}'><c:param name='season' value='${s}'/></c:forEach>
+									<c:forEach var='st' items='${searchVO.styleType}'><c:param name='styleType' value='${st}'/></c:forEach>
+								</c:url>">
+								<i class="bi bi-heart"></i> 좋아요만
+							</a>
+						</c:when>
+						<c:otherwise>
+							<a class="btn btn-sm rounded-pill btn-outline-dark" id="likedOnlyChip"
+							   href="<c:url value='/registView'/>">
+								<i class="bi bi-heart"></i> 좋아요만
+							</a>
+						</c:otherwise>
+					</c:choose>
 				</div>
 
 				<c:if test="${empty closetList}">
-					<p class="text-center text-muted mb-0">공개된 스타일이 없습니다.</p>
+					<p class="text-center text-muted mb-0">
+						<c:choose>
+							<c:when test="${searchVO.likedOnly == 'Y'}">좋아요한 스타일이 없습니다.</c:when>
+							<c:otherwise>공개된 스타일이 없습니다.</c:otherwise>
+						</c:choose>
+					</p>
 				</c:if>
                 <div class="row gx-4 gx-lg-5 gy-4 gy-lg-5 row-cols-2 row-cols-md-3 row-cols-xl-4 justify-content-center">
                     <c:forEach items="${closetList}" var="closet">
@@ -72,6 +119,14 @@
 						            </c:if>
 					            </div>
 	                            <div class="closet-card-bottom">
+	                                <button type="button"
+	                                        class="closet-like-btn <c:if test="${closet.likedYn == 'Y'}">is-liked</c:if>"
+	                                        data-closet-no="${closet.closetNo}"
+	                                        aria-label="좋아요"
+	                                        aria-pressed="<c:choose><c:when test="${closet.likedYn == 'Y'}">true</c:when><c:otherwise>false</c:otherwise></c:choose>">
+	                                    <i class="bi <c:choose><c:when test="${closet.likedYn == 'Y'}">bi-heart-fill</c:when><c:otherwise>bi-heart</c:otherwise></c:choose>"></i>
+	                                    <span class="closet-like-cnt"><c:out value="${empty closet.likeCnt ? 0 : closet.likeCnt}"/></span>
+	                                </button>
 	                                <div class="closet-card-text">
 	                                    <h5 class="fw-bolder closet-title-ellipsis" title="<c:out value='${closet.closetTitle}'/>"><c:out value="${closet.closetTitle}"/></h5>
 	                                    <h6>${closet.styleTypeName}</h6>
@@ -96,6 +151,8 @@
 	                            <a class="page-link" href="<c:url value="/exploreView">
 	                                <c:param name="curPage" value="${searchVO.firstPage - 1}"/>
 	                                <c:param name="rowSizePerPage" value="${searchVO.rowSizePerPage}"/>
+									<c:param name="sortType" value="${searchVO.sortType}"/>
+									<c:if test="${searchVO.likedOnly == 'Y'}"><c:param name="likedOnly" value="Y"/></c:if>
 									<c:forEach var="s" items="${searchVO.season}">
 										<c:param name="season" value="${s}"/>
 									</c:forEach>
@@ -112,6 +169,8 @@
 	                            <a class="page-link" href="<c:url value="/exploreView">
 	                                <c:param name="curPage" value="${i}"/>
 	                                <c:param name="rowSizePerPage" value="${searchVO.rowSizePerPage}"/>
+									<c:param name="sortType" value="${searchVO.sortType}"/>
+									<c:if test="${searchVO.likedOnly == 'Y'}"><c:param name="likedOnly" value="Y"/></c:if>
 									<c:forEach var="s" items="${searchVO.season}">
 										<c:param name="season" value="${s}"/>
 									</c:forEach>
@@ -126,6 +185,8 @@
 	                            <a class="page-link" href="<c:url value="/exploreView">
 	                                <c:param name="curPage" value="${searchVO.lastPage + 1}"/>
 	                                <c:param name="rowSizePerPage" value="${searchVO.rowSizePerPage}"/>
+									<c:param name="sortType" value="${searchVO.sortType}"/>
+									<c:if test="${searchVO.likedOnly == 'Y'}"><c:param name="likedOnly" value="Y"/></c:if>
 									<c:forEach var="s" items="${searchVO.season}">
 										<c:param name="season" value="${s}"/>
 									</c:forEach>
@@ -150,8 +211,11 @@
         <script>
         	const contextPath = "${pageContext.request.contextPath}";
         	const closetListPath = "/exploreView";
+        	const loginUrl = contextPath + "/registView";
         </script>
-        <script src="${pageContext.request.contextPath}/resources/js/closetView.js"></script>
+        <script src="${pageContext.request.contextPath}/resources/js/closetView.js?v=20261215c"></script>
+        <script src="${pageContext.request.contextPath}/resources/js/exploreLike.js?v=20261215c"></script>
+        <script src="${pageContext.request.contextPath}/resources/js/exploreSort.js?v=20261215c"></script>
     </body>
     <style>
 	.closet-title-ellipsis {
@@ -183,12 +247,47 @@
 	    display: block;
 	}
 	.closet-card-bottom {
+	    position: relative;
 	    display: flex;
 	    align-items: flex-end;
 	    justify-content: space-between;
 	    gap: 0.75rem;
 	    margin-top: auto;
-	    padding-top: 1rem;
+	    padding-top: 1.75rem;
+	}
+	.explore-sort-select {
+	    width: auto;
+	    min-width: 9rem;
+	    flex: 0 0 auto;
+	}
+	.closet-like-btn {
+	    position: absolute;
+	    top: 0.35rem;
+	    right: 0;
+	    z-index: 2;
+	    border: 0;
+	    background: transparent;
+	    padding: 0.15rem;
+	    line-height: 1;
+	    color: #adb5bd;
+	    cursor: pointer;
+	    display: inline-flex;
+	    align-items: center;
+	    gap: 0.2rem;
+	}
+	.closet-like-btn i {
+	    font-size: 1.25rem;
+	}
+	.closet-like-cnt {
+	    font-size: 0.75rem;
+	    min-width: 0.75rem;
+	}
+	.closet-like-btn.is-liked,
+	.closet-like-btn.is-liked:hover {
+	    color: #dc3545;
+	}
+	.closet-like-btn:hover {
+	    color: #dc3545;
 	}
 	.closet-card-text {
 	    min-width: 0;

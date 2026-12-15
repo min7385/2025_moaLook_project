@@ -11,7 +11,8 @@
  */
 --%>
 <%@ taglib uri="http://java.sun.com/jsp/jstl/core" prefix="c" %>
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>   
+<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
+<jsp:include page="/WEB-INF/inc/visitCounter.jsp"></jsp:include>
 <!-- footer -->
 <footer class="py-5 bg-dark">
     <div class="container">

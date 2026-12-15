@@ -25,11 +25,34 @@
 		    , a.style_type
 		    , a.closet_img_path
 		    , a.public_yn
+			<choose>
+				<when test="@org.apache.commons.lang3.StringUtils@isNotBlank(loginMemId)">
+		    , CASE WHEN EXISTS (
+					SELECT 1 FROM closet_like l
+					WHERE l.closet_no = a.closet_no
+					  AND l.mem_id = #{loginMemId}
+			  ) THEN 'Y' ELSE 'N' END AS liked_yn
+				</when>
+				<otherwise>
+		    , 'N' AS liked_yn
+				</otherwise>
+			</choose>
+		    , (SELECT COUNT(*) FROM closet_like lc WHERE lc.closet_no = a.closet_no) AS like_cnt
 		FROM 
 		    closet a, members b
 		WHERE a.mem_id = b.mem_id
 		<include refid="closetSearch"></include>
+		<choose>
+			<when test='sortType == "like"'>
+		ORDER BY like_cnt DESC, closet_no DESC
+			</when>
+			<when test='sortType == "oldest"'>
+		ORDER BY closet_no ASC
+			</when>
+			<otherwise>
 		ORDER BY closet_no DESC
+			</otherwise>
+		</choose>
 		<include refid="postPage"></include>
 	</select>
 	
@@ -106,6 +129,9 @@
 		<choose>
 			<when test="publicOnly">
 				AND a.public_yn = 'Y'
+				<if test="@org.apache.commons.lang3.StringUtils@isNotBlank(loginMemId)">
+					AND a.mem_id &lt;&gt; #{loginMemId}
+				</if>
 			</when>
 			<when test="@org.apache.commons.lang3.StringUtils@isNotBlank(loginMemId)">
 				AND (a.public_yn = 'Y' OR a.mem_id = #{loginMemId})
@@ -114,6 +140,14 @@
 				AND a.public_yn = 'Y'
 			</otherwise>
 		</choose>
+		<if test='likedOnly == "Y" and @org.apache.commons.lang3.StringUtils@isNotBlank(loginMemId)'>
+			AND EXISTS (
+				SELECT 1
+				FROM closet_like l
+				WHERE l.closet_no = a.closet_no
+				  AND l.mem_id = #{loginMemId}
+			)
+		</if>
 		<if test="@org.apache.commons.lang3.StringUtils@isNotBlank(searchWord)">
 			<choose>
 				<when test='searchType=="T"'>
@@ -166,4 +200,28 @@
 		FROM closet_season
 		WHERE closet_no = #{closetNo}
 	</select>
+
+	<select id="countClosetLike" resultType="int">
+		SELECT COUNT(*)
+		FROM closet_like
+		WHERE closet_no = #{closetNo}
+		  AND mem_id = #{memId}
+	</select>
+
+	<select id="countClosetLikeTotal" resultType="int">
+		SELECT COUNT(*)
+		FROM closet_like
+		WHERE closet_no = #{closetNo}
+	</select>
+
+	<insert id="insertClosetLike">
+		INSERT INTO closet_like (closet_no, mem_id, create_date)
+		VALUES (#{closetNo}, #{memId}, SYSDATE)
+	</insert>
+
+	<delete id="deleteClosetLike">
+		DELETE FROM closet_like
+		WHERE closet_no = #{closetNo}
+		  AND mem_id = #{memId}
+	</delete>
 </mapper>

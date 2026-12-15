@@ -32,4 +32,6 @@
 	}
 	paint('season');
 	paint('styleType');
+
+	// 좋아요만 칩은 JSP href로 토글 (JS 캐시/미적용이어도 동작)
 })();

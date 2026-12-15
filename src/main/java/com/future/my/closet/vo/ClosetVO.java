@@ -16,6 +16,8 @@ public class ClosetVO {
 	private List<String> seasonList;
 	private String closetImgPath;
 	private String publicYn;
+	private String likedYn;
+	private Integer likeCnt;
 	
 	public String getClosetImgPath() {
 		return closetImgPath;
@@ -82,6 +84,18 @@ public class ClosetVO {
 	}
 	public void setPublicYn(String publicYn) {
 		this.publicYn = publicYn;
+	}
+	public String getLikedYn() {
+		return likedYn;
+	}
+	public void setLikedYn(String likedYn) {
+		this.likedYn = likedYn;
+	}
+	public Integer getLikeCnt() {
+		return likeCnt;
+	}
+	public void setLikeCnt(Integer likeCnt) {
+		this.likeCnt = likeCnt;
 	}
 	
 	// 메서드 추가: input 태그의 value를 텍스트로 변환 

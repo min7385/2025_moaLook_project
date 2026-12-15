@@ -23,5 +23,10 @@ public interface IClosetDAO {
 	public int insertClosetSeason(@Param("closetNo") int closetNo, @Param("season") String season);	// 게시글의 계절 1건 저장
 	public int deleteClosetSeason(int closetNo);					// 게시글의 계절 전체 삭제
 	public List<String> selectClosetSeason(int closetNo);			// 게시글의 계절 목록 조회
+
+	public int countClosetLike(@Param("closetNo") int closetNo, @Param("memId") String memId);
+	public int countClosetLikeTotal(@Param("closetNo") int closetNo);
+	public int insertClosetLike(@Param("closetNo") int closetNo, @Param("memId") String memId);
+	public int deleteClosetLike(@Param("closetNo") int closetNo, @Param("memId") String memId);
 	
 }

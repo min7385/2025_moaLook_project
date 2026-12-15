@@ -12,8 +12,17 @@
 	<!-- Enables the Spring MVC @Controller programming model -->
 	<annotation-driven />
 
-	<!-- 2026.12.4 옷장 주소는 로그인 후에만 진입 -->
+	<!-- 2026.12.4 옷장 주소는 로그인 후에만 진입 / 일일 방문자 수 -->
 	<interceptors>
+		<interceptor>
+			<mapping path="/**" />
+			<exclude-mapping path="/resources/**" />
+			<exclude-mapping path="/css/**" />
+			<exclude-mapping path="/js/**" />
+			<exclude-mapping path="/assets/**" />
+			<exclude-mapping path="/uploaded_images/**" />
+			<beans:bean class="com.future.my.visit.web.VisitInterceptor" />
+		</interceptor>
 		<beans:bean class="com.future.my.closet.web.LoginInterceptor" />
 	</interceptors>
 
